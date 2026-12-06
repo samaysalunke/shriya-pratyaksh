@@ -41,12 +41,17 @@
   --card: #55131f;          /* raised surfaces */
   --lacquer: #8e1422;       /* the doors */
   --brass: #e0b25c;         /* lines, labels */
-  --brass-dark: #8a6222;    /* engraving, shadow side of brass */
+  --brass-dark: #8a6222;    /* drawn line on gold */
+  --brass-mid: #b98a35;     /* second gold, lower edge of the door bands */
+  --brass-light: #f4d98a;   /* studs and rings */
+  --lacquer-deep: #7a101c;  /* door panels */
+  --rose: #d8324a;          /* petals */
+  --rose-deep: #c21f3a;
+  --glow: #fff3cf;          /* light behind the doors */
   --marigold: #f5921e;      /* garland, accents */
   --gold: #f4bb47;          /* the RSVP action */
   --ivory: #f9eedb;         /* text */
   --ivory-dim: #e3c8ab;     /* secondary text */
-  --wall: #4b0f1a;          /* the haveli wall behind the doors */
   --leaf: #4f7a2a;          /* mango leaves */
   --alert: #ffc2ad;         /* errors */
 
@@ -111,14 +116,14 @@ button { cursor: pointer; }
   transition: transform .15s var(--ease-out), box-shadow .15s var(--ease-out), background-color .15s;
 }
 .btn:active { transform: translateY(1px) scale(.99); box-shadow: 0 3px 10px -6px rgb(0 0 0 / .75); }
-.btn[disabled] { background: #b99a5c; cursor: default; }
+.btn[disabled] { background: color-mix(in srgb, var(--gold) 62%, var(--maroon)); cursor: default; }
 .btn-quiet, .btn-quiet:active {
   background: transparent; color: var(--gold);
   box-shadow: inset 0 0 0 1.5px var(--brass);
 }
 .btn-quiet:active { background: rgb(224 178 92 / .12); }
 @media (hover: hover) {
-  .btn:not([disabled]):hover { background: #ffcb5e; }
+  .btn:not([disabled]):hover { background: color-mix(in srgb, var(--gold) 86%, white); }
   .btn-quiet:not([disabled]):hover { background: rgb(224 178 92 / .12); }
 }
 
@@ -138,12 +143,11 @@ button { cursor: pointer; }
 .wall {
   position: relative; flex: 1 1 auto; min-height: 0; width: 100%;
   display: flex; flex-direction: column;
-  background: var(--wall);
+  background: var(--card);
   border-bottom: 9px solid var(--brass);
   box-shadow: 0 2px 0 var(--brass-dark), 0 16px 28px -8px rgb(0 0 0 / .6);
 }
 .wall .toran { flex: none; position: relative; z-index: 2; margin-bottom: -18px; }
-.lamp { position: absolute; inset: 0; z-index: 3; pointer-events: none; background: radial-gradient(ellipse 85% 60% at 50% 30%, rgb(255 205 120 / .16), transparent 70%); }
 .gate-wrap { flex: 1 1 auto; min-height: 0; display: flex; align-items: flex-end; justify-content: center; padding: 0 12px; }
 .gate {
   position: relative; flex: none;
@@ -156,11 +160,11 @@ button { cursor: pointer; }
   left: 7.692%; top: 6.842%; width: 84.615%; height: 93.158%;
   perspective: 900px; perspective-origin: 50% 55%;
   overflow: hidden;
-  background: #1c0306;
+  background: var(--maroon-deep);
 }
 .light {
   position: absolute; inset: 0;
-  background: radial-gradient(ellipse 70% 62% at 50% 72%, #fff3cf 0%, #f8c95a 26%, #f5921e 52%, #8a1f14 78%, #2a060c 100%);
+  background: radial-gradient(ellipse 70% 62% at 50% 72%, var(--glow) 0%, var(--gold) 26%, var(--marigold) 52%, var(--lacquer) 78%, var(--maroon-deep) 100%);
   opacity: 0;
 }
 .leafdoor {
@@ -215,7 +219,7 @@ button { cursor: pointer; }
 .bar a {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
   height: var(--bar-h);
-  color: var(--ivory-dim); text-decoration: none; font-size: .85rem; font-weight: 500; letter-spacing: .02em;
+  color: var(--ivory-dim); text-decoration: none; font-size: .94rem; font-weight: 500;
   position: relative;
 }
 .bar svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
@@ -267,13 +271,14 @@ button { cursor: pointer; }
 .call dd { margin: 0; }
 
 .hashtag { font-family: var(--font-display); font-size: clamp(1.35rem, 6.6vw, 2rem); color: var(--gold); overflow-wrap: anywhere; margin-top: 30px; }
+.hashtag .hash { font-family: var(--font-body); font-weight: 700; font-size: .9em; margin-right: .04em; }
 .hash-note { color: var(--ivory-dim); font-size: .95rem; }
 .again { margin-top: 26px; background: none; border: 0; color: var(--ivory-dim); text-decoration: underline; text-underline-offset: 3px; min-height: 44px; padding: 0 12px; }
 
 .install {
   margin-top: 26px; text-align: left;
   display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: start;
-  border: 1px solid var(--hairline); border-radius: var(--radius); padding: 14px 8px 14px 16px;
+  border: 1px solid var(--hairline); border-radius: var(--radius); padding: 16px 12px 16px 16px;
 }
 .install p { font-size: .98rem; color: var(--ivory-dim); }
 .install strong { color: var(--ivory); font-weight: 700; display: block; }
@@ -333,7 +338,7 @@ input[type="text"], input[type="tel"], input[type="email"], textarea {
   font-size: 17px;
 }
 textarea { min-height: 96px; resize: vertical; }
-input::placeholder, textarea::placeholder { color: #c9a98e; opacity: 1; }
+input::placeholder, textarea::placeholder { color: var(--ivory-dim); opacity: 1; }
 input:focus-visible, textarea:focus-visible { outline: 3px solid var(--gold); outline-offset: 1px; border-color: var(--gold); border-radius: var(--radius); }
 .field.bad input { border-color: var(--marigold); border-width: 2.5px; }
 .err { color: var(--alert); font-weight: 700; display: grid; grid-template-columns: 22px 1fr; gap: 8px; align-items: start; }
@@ -353,7 +358,7 @@ legend { padding: 0; }
 .seg label { position: relative; display: block; }
 .seg input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 .seg span {
-  display: grid; place-items: center; min-height: 60px; padding: 8px 6px;
+  display: grid; place-items: center; min-height: 60px; padding: 10px 12px;
   border: 1.5px solid color-mix(in srgb, var(--brass) 55%, transparent); border-radius: var(--radius);
   background: var(--maroon-deep); font-weight: 700; font-size: 1.1rem; text-align: center; line-height: 1.2;
   transition: background-color .15s, color .15s, border-color .15s, transform .15s var(--ease-out);
@@ -370,7 +375,7 @@ legend { padding: 0; }
 .stepper output { display: grid; place-items: center; height: 54px; background: var(--maroon-deep); border-radius: var(--radius); font-family: var(--font-display); font-size: 1.7rem; font-variant-numeric: tabular-nums; }
 
 .more { display: grid; gap: 22px; }
-.fn-ticks { display: grid; gap: 2px; background: var(--card); border-radius: var(--radius); padding: 6px 16px; }
+.fn-ticks { display: grid; gap: 2px; background: var(--card); border-radius: var(--radius); padding: 8px 16px; }
 .fn-ticks .tick { padding: 8px 0; }
 .fn-ticks .tick + .tick { border-top: 1px solid var(--hairline); }
 .hp { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
@@ -404,48 +409,55 @@ legend { padding: 0; }
 <!-- Shared drawing parts for the doors -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
-    <g id="stud"><circle r="3.5" fill="#f4d98a" stroke="#8a6222" stroke-width=".8"/></g>
+    <g id="stud"><circle r="3.5" stroke-width=".8" style="fill:var(--brass-light);stroke:var(--brass-dark)"/></g>
     <g id="band">
-      <rect x="10" y="-4.5" width="100" height="9" fill="#e0b25c"/>
-      <rect x="10" y="2" width="100" height="2.5" fill="#b98a35"/>
-      <path d="M10 -4.5H110M10 4.5H110" stroke="#8a6222" stroke-width=".7"/>
+      <rect x="10" y="-4.5" width="100" height="9" style="fill:var(--brass)"/>
+      <rect x="10" y="2" width="100" height="2.5" style="fill:var(--brass-mid)"/>
+      <path d="M10 -4.5H110M10 4.5H110" stroke-width=".7" style="stroke:var(--brass-dark)"/>
       <use href="#stud" x="19"/><use href="#stud" x="33"/><use href="#stud" x="47"/><use href="#stud" x="61"/><use href="#stud" x="75"/><use href="#stud" x="89"/>
     </g>
 
     <!-- One door leaf, hinge on the left, meeting edge on the right. 110 x 354.
          Drawn flat, like a printed invite: solid lacquer, foil-gold line. -->
     <symbol id="leaf" viewBox="0 0 110 354">
-      <rect width="110" height="354" fill="#8e1422"/>
-      <rect width="14" height="354" fill="#7a101c"/>
-      <g fill="#7a101c"><rect x="19" y="14" width="38" height="32"/><rect x="62" y="14" width="38" height="32"/><rect x="19" y="62" width="38" height="36"/><rect x="62" y="62" width="38" height="36"/><rect x="19" y="114" width="38" height="82"/><rect x="62" y="114" width="38" height="82"/><rect x="19" y="212" width="38" height="38"/><rect x="62" y="212" width="38" height="38"/><rect x="19" y="266" width="38" height="38"/><rect x="62" y="266" width="38" height="38"/></g>
-      <g fill="none" stroke="#e0b25c" stroke-width=".7" stroke-opacity=".8"><rect x="22" y="17" width="32" height="26"/><rect x="65" y="17" width="32" height="26"/><rect x="22" y="65" width="32" height="30"/><rect x="65" y="65" width="32" height="30"/><rect x="22" y="117" width="32" height="76"/><rect x="65" y="117" width="32" height="76"/><rect x="22" y="215" width="32" height="32"/><rect x="65" y="215" width="32" height="32"/><rect x="22" y="269" width="32" height="32"/><rect x="65" y="269" width="32" height="32"/>
+      <rect width="110" height="354" style="fill:var(--lacquer)"/>
+      <rect width="14" height="354" style="fill:var(--lacquer-deep)"/>
+      <g style="fill:var(--lacquer-deep)"><rect x="19" y="114" width="38" height="82"/><rect x="62" y="114" width="38" height="82"/><rect x="19" y="212" width="38" height="38"/><rect x="62" y="212" width="38" height="38"/><rect x="19" y="266" width="38" height="38"/><rect x="62" y="266" width="38" height="38"/></g>
+      <g fill="none" stroke-width=".7" stroke-opacity=".8" style="stroke:var(--brass)"><rect x="22" y="117" width="32" height="76"/><rect x="65" y="117" width="32" height="76"/><rect x="22" y="215" width="32" height="32"/><rect x="65" y="215" width="32" height="32"/><rect x="22" y="269" width="32" height="32"/><rect x="65" y="269" width="32" height="32"/>
         <g transform="translate(38 155)"><path d="M0 -24L9 0L0 24L-9 0Z"/><path d="M0 -9C3 -5 3 -3 0 -2C-3 -3 -3 -5 0 -9ZM0 9C3 5 3 3 0 2C-3 3 -3 5 0 9ZM-7 0C-4 2 -3 2 -2 0C-3 -2 -4 -2 -7 0ZM7 0C4 2 3 2 2 0C3 -2 4 -2 7 0Z"/></g>
-        <path d="M38 71L47 80L38 89L29 80Z"/><path d="M81 71L90 80L81 89L72 80Z"/><path d="M38 222L47 231L38 240L29 231Z"/><path d="M81 222L90 231L81 240L72 231Z"/><path d="M38 276L47 285L38 294L29 285Z"/><path d="M81 276L90 285L81 294L72 285Z"/><path d="M38 21L47 30L38 39L29 30Z"/><path d="M81 21L90 30L81 39L72 30Z"/>
+        <path d="M38 222L47 231L38 240L29 231Z"/><path d="M38 276L47 285L38 294L29 285Z"/><path d="M81 276L90 285L81 294L72 285Z"/>
       </g>
-      <use href="#band" y="6"/><use href="#band" y="54"/><use href="#band" y="106"/><use href="#band" y="204"/><use href="#band" y="258"/><use href="#band" y="310"/>
+      <!-- arch head: a carved fan that follows the cusps -->
+      <g fill="none" stroke-width=".7" stroke-opacity=".8" style="stroke:var(--brass)">
+        <path d="M86.0 101.5L-21.0 101.5M86.3 98.0L-18.6 77.1M87.4 94.6L-11.5 53.7M89.0 91.5L0.1 32.1M91.3 88.8L15.6 13.1M94.0 86.5L34.6 -2.4M97.1 84.9L56.2 -14.0M100.5 83.8L79.6 -21.1M104.0 83.5L104.0 -23.5"/><path d="M86.1 99.7Q72.6 93.9 58.2 97.0Q71.7 102.8 86.1 99.7ZM54.2 96.6Q37.9 89.5 20.4 93.3Q36.8 100.3 54.2 96.6ZM86.8 96.3Q74.7 87.9 60.0 88.1Q72.1 96.5 86.8 96.3ZM56.2 87.0Q41.5 76.8 23.6 77.1Q38.3 87.3 56.2 87.0ZM88.1 93.0Q77.9 82.5 63.4 79.8Q73.7 90.4 88.1 93.0ZM59.9 77.9Q47.5 65.1 29.9 61.9Q42.3 74.7 59.9 77.9ZM90.1 90.1Q82.1 77.7 68.4 72.3Q76.4 84.7 90.1 90.1ZM65.3 69.8Q55.7 54.8 39.1 48.2Q48.8 63.2 65.3 69.8ZM92.6 87.6Q87.2 73.9 74.8 65.9Q80.2 79.6 92.6 87.6ZM72.3 62.8Q65.7 46.3 50.7 36.6Q57.3 53.2 72.3 62.8ZM95.5 85.6Q92.9 71.2 82.3 60.9Q85.0 75.4 95.5 85.6ZM80.4 57.4Q77.2 39.8 64.4 27.4Q67.6 45.0 80.4 57.4ZM98.8 84.3Q99.0 69.6 90.6 57.5Q90.4 72.2 98.8 84.3ZM89.5 53.7Q89.8 35.8 79.6 21.1Q79.3 39.0 89.5 53.7ZM102.2 83.6Q105.3 69.2 99.5 55.7Q96.4 70.1 102.2 83.6ZM99.1 51.7Q102.8 34.3 95.8 17.9Q92.0 35.4 99.1 51.7Z"/>
+        <path d="M56 101.5A48 48 0 0 1 104 53.5M18 101.5A86 86 0 0 1 104 15.5"/>
+      </g>
+      <path d="M88 101.5A16 16 0 0 1 104 85.5V101.5Z" stroke-width=".7" style="fill:var(--brass);stroke:var(--brass-dark)"/>
+      <use href="#band" y="106"/><use href="#band" y="204"/><use href="#band" y="258"/><use href="#band" y="310"/>
       <!-- kick plate -->
-      <rect x="10" y="318" width="100" height="36" fill="#e0b25c"/>
-      <g fill="none" stroke="#8a6222" stroke-width=".8">
+      <rect x="10" y="318" width="100" height="36" style="fill:var(--brass)"/>
+      <g fill="none" stroke-width=".8" style="stroke:var(--brass-dark)">
         <rect x="14" y="322" width="88" height="28"/>
         <path d="M58 325L69 336L58 347L47 336Z M30 328L38 336L30 344L22 336Z M86 328L94 336L86 344L78 336Z"/>
       </g>
       <!-- meeting stile -->
-      <rect x="104" y="0" width="6" height="354" fill="#e0b25c"/>
-      <path d="M104 0V354" stroke="#8a6222" stroke-width=".7"/>
-      <rect x="107.5" y="0" width="2.5" height="354" fill="#f4d98a"/>
+      <rect x="104" y="0" width="6" height="354" style="fill:var(--brass)"/>
+      <path d="M104 0V354" stroke-width=".7" style="stroke:var(--brass-dark)"/>
+      <rect x="107.5" y="0" width="2.5" height="354" style="fill:var(--brass-light)"/>
       <!-- half of the monogram medallion, centred on the seam -->
-      <circle cx="110" cy="155" r="29" fill="#e0b25c" stroke="#8a6222" stroke-width=".8"/>
-      <circle cx="110" cy="155" r="25" fill="none" stroke="#8a6222" stroke-width="2.4" stroke-dasharray="2.6 2.6"/>
-      <circle cx="110" cy="155" r="21.5" fill="#3a0911" stroke="#8a6222" stroke-width=".8"/>
-      <circle cx="110" cy="155" r="18.5" fill="none" stroke="#e0b25c" stroke-width=".7"/>
+      <g stroke-width=".7" style="fill:var(--brass);stroke:var(--brass-dark)"><circle cx="105.4" cy="184.1" r="4.2"/><circle cx="96.6" cy="181.3" r="4.2"/><circle cx="89.1" cy="175.9" r="4.2"/><circle cx="83.7" cy="168.4" r="4.2"/><circle cx="80.9" cy="159.6" r="4.2"/><circle cx="80.9" cy="150.4" r="4.2"/><circle cx="83.7" cy="141.6" r="4.2"/><circle cx="89.1" cy="134.1" r="4.2"/><circle cx="96.6" cy="128.7" r="4.2"/><circle cx="105.4" cy="125.9" r="4.2"/></g>
+      <circle cx="110" cy="155" r="29" stroke-width=".8" style="fill:var(--brass);stroke:var(--brass-dark)"/>
+      <circle cx="110" cy="155" r="25.6" fill="none" stroke-width="1.6" stroke-dasharray="1.2 3.27" style="stroke:var(--brass-dark)"/>
+      <circle cx="110" cy="155" r="22.5" stroke-width=".8" style="fill:var(--maroon);stroke:var(--brass-dark)"/>
+      <circle cx="110" cy="155" r="20.3" fill="none" stroke-width=".6" style="stroke:var(--brass)"/>
       <!-- ring handle -->
-      <circle cx="84" cy="204" r="8" fill="#f4d98a" stroke="#8a6222" stroke-width=".8"/>
-      <circle cx="84" cy="204" r="4.8" fill="none" stroke="#8a6222" stroke-width=".8" stroke-dasharray="1.6 1.6"/>
+      <circle cx="84" cy="204" r="8" stroke-width=".8" style="fill:var(--brass-light);stroke:var(--brass-dark)"/>
+      <circle cx="84" cy="204" r="4.8" fill="none" stroke-width=".8" stroke-dasharray="1.6 1.6" style="stroke:var(--brass-dark)"/>
       <g class="ring">
-        <ellipse cx="84" cy="219" rx="9" ry="11.5" fill="none" stroke="#8a6222" stroke-width="4.8"/>
-        <ellipse cx="84" cy="219" rx="9" ry="11.5" fill="none" stroke="#f4d98a" stroke-width="3.2"/>
+        <ellipse cx="84" cy="219" rx="9" ry="11.5" fill="none" stroke-width="4.8" style="stroke:var(--brass-dark)"/>
+        <ellipse cx="84" cy="219" rx="9" ry="11.5" fill="none" stroke-width="3.2" style="stroke:var(--brass-light)"/>
       </g>
-      <circle cx="84" cy="204" r="2.4" fill="#e0b25c" stroke="#8a6222" stroke-width=".7"/>
+      <circle cx="84" cy="204" r="2.4" stroke-width=".7" style="fill:var(--brass);stroke:var(--brass-dark)"/>
     </symbol>
 
     <symbol id="lotus" viewBox="0 0 46 28">
@@ -467,42 +479,41 @@ legend { padding: 0; }
         <div class="leafdoor l">
           <svg viewBox="0 0 110 354" preserveAspectRatio="none">
             <use href="#leaf"/>
-            <text x="103" y="164" text-anchor="end" font-family="Rozha One, serif" font-size="25" fill="#f4bb47">S</text>
+            <text x="107" y="162" text-anchor="end" font-family="Rozha One, serif" font-size="20.5" style="fill:var(--gold)">S</text>
           </svg>
         </div>
         <div class="leafdoor r">
           <svg viewBox="0 0 110 354" preserveAspectRatio="none">
             <g transform="translate(110 0) scale(-1 1)"><use href="#leaf"/></g>
-            <text x="7" y="164" text-anchor="start" font-family="Rozha One, serif" font-size="25" fill="#f4bb47">P</text>
+            <text x="3" y="162" text-anchor="start" font-family="Rozha One, serif" font-size="20.5" style="fill:var(--gold)">P</text>
           </svg>
         </div>
       </div>
       <svg class="frame" viewBox="0 0 260 380">
         <!-- the wall, with the cusped arch cut out of it -->
-        <path fill="#4b0f1a" fill-rule="evenodd" d="M0 0H260V380H0Z M30 380V140A23 23 0 0 1 38 104A23 23 0 0 1 60 74A24 24 0 0 1 92 52A25 25 0 0 1 130 38A25 25 0 0 1 168 52A24 24 0 0 1 200 74A23 23 0 0 1 222 104A23 23 0 0 1 230 140V380Z"/>
+        <path fill-rule="evenodd" d="M0 0H260V380H0Z M30 380V140A23 23 0 0 1 38 104A23 23 0 0 1 60 74A24 24 0 0 1 92 52A25 25 0 0 1 130 38A25 25 0 0 1 168 52A24 24 0 0 1 200 74A23 23 0 0 1 222 104A23 23 0 0 1 230 140V380Z" style="fill:var(--card)"/>
         <!-- arch moulding: a foil-gold band with a drawn inner line -->
-        <path fill="none" stroke="#8a6222" stroke-width="7.4" stroke-linejoin="round" d="M30 380V140A23 23 0 0 1 38 104A23 23 0 0 1 60 74A24 24 0 0 1 92 52A25 25 0 0 1 130 38A25 25 0 0 1 168 52A24 24 0 0 1 200 74A23 23 0 0 1 222 104A23 23 0 0 1 230 140V380"/>
-        <path fill="none" stroke="#e0b25c" stroke-width="6" stroke-linejoin="round" d="M30 380V140A23 23 0 0 1 38 104A23 23 0 0 1 60 74A24 24 0 0 1 92 52A25 25 0 0 1 130 38A25 25 0 0 1 168 52A24 24 0 0 1 200 74A23 23 0 0 1 222 104A23 23 0 0 1 230 140V380"/>
-        <path fill="none" stroke="#8a6222" stroke-width=".7" stroke-linejoin="round" d="M30 380V140A23 23 0 0 1 38 104A23 23 0 0 1 60 74A24 24 0 0 1 92 52A25 25 0 0 1 130 38A25 25 0 0 1 168 52A24 24 0 0 1 200 74A23 23 0 0 1 222 104A23 23 0 0 1 230 140V380"/>
+        <path fill="none" stroke-width="7.4" stroke-linejoin="round" d="M30 380V140A23 23 0 0 1 38 104A23 23 0 0 1 60 74A24 24 0 0 1 92 52A25 25 0 0 1 130 38A25 25 0 0 1 168 52A24 24 0 0 1 200 74A23 23 0 0 1 222 104A23 23 0 0 1 230 140V380" style="stroke:var(--brass-dark)"/>
+        <path fill="none" stroke-width="6" stroke-linejoin="round" d="M30 380V140A23 23 0 0 1 38 104A23 23 0 0 1 60 74A24 24 0 0 1 92 52A25 25 0 0 1 130 38A25 25 0 0 1 168 52A24 24 0 0 1 200 74A23 23 0 0 1 222 104A23 23 0 0 1 230 140V380" style="stroke:var(--brass)"/>
+        <path fill="none" stroke-width=".7" stroke-linejoin="round" d="M30 380V140A23 23 0 0 1 38 104A23 23 0 0 1 60 74A24 24 0 0 1 92 52A25 25 0 0 1 130 38A25 25 0 0 1 168 52A24 24 0 0 1 200 74A23 23 0 0 1 222 104A23 23 0 0 1 230 140V380" style="stroke:var(--brass-dark)"/>
         <!-- pilasters -->
-        <g fill="none" stroke="#e0b25c" stroke-width=".8">
+        <g fill="none" stroke-width=".8" style="stroke:var(--brass)">
           <path d="M11 146V372M17 146V372M23 146V372M237 146V372M243 146V372M249 146V372"/>
         </g>
-        <g fill="#e0b25c" stroke="#8a6222" stroke-width=".6">
+        <g stroke-width=".6" style="fill:var(--brass);stroke:var(--brass-dark)">
           <rect x="7" y="138" width="20" height="7"/><rect x="233" y="138" width="20" height="7"/>
           <rect x="7" y="372" width="20" height="8"/><rect x="233" y="372" width="20" height="8"/>
         </g>
         <!-- spandrel rosettes and keystone bud -->
-        <g fill="none" stroke="#e0b25c" stroke-width="1">
-          <g transform="translate(40 42)"><circle r="15"/><circle r="3.5" fill="#e0b25c" stroke="none"/><path d="M0 -12C4 -7 4 -5 0 -4C-4 -5 -4 -7 0 -12ZM0 12C4 7 4 5 0 4C-4 5 -4 7 0 12ZM-12 0C-7 4 -5 4 -4 0C-5 -4 -7 -4 -12 0ZM12 0C7 4 5 4 4 0C5 -4 7 -4 12 0Z"/><path transform="rotate(45)" d="M0 -12C4 -7 4 -5 0 -4C-4 -5 -4 -7 0 -12ZM0 12C4 7 4 5 0 4C-4 5 -4 7 0 12ZM-12 0C-7 4 -5 4 -4 0C-5 -4 -7 -4 -12 0ZM12 0C7 4 5 4 4 0C5 -4 7 -4 12 0Z"/></g>
-          <g transform="translate(220 42)"><circle r="15"/><circle r="3.5" fill="#e0b25c" stroke="none"/><path d="M0 -12C4 -7 4 -5 0 -4C-4 -5 -4 -7 0 -12ZM0 12C4 7 4 5 0 4C-4 5 -4 7 0 12ZM-12 0C-7 4 -5 4 -4 0C-5 -4 -7 -4 -12 0ZM12 0C7 4 5 4 4 0C5 -4 7 -4 12 0Z"/><path transform="rotate(45)" d="M0 -12C4 -7 4 -5 0 -4C-4 -5 -4 -7 0 -12ZM0 12C4 7 4 5 0 4C-4 5 -4 7 0 12ZM-12 0C-7 4 -5 4 -4 0C-5 -4 -7 -4 -12 0ZM12 0C7 4 5 4 4 0C5 -4 7 -4 12 0Z"/></g>
-          <path d="M130 10C135.5 17 135.5 23 130 29C124.5 23 124.5 17 130 10Z" fill="#e0b25c" stroke="#8a6222" stroke-width=".6"/>
+        <g fill="none" stroke-width="1" style="stroke:var(--brass)">
+          <g transform="translate(40 42)"><circle r="15"/><circle r="3.5" stroke="none" style="fill:var(--brass)"/><path d="M0 -12C4 -7 4 -5 0 -4C-4 -5 -4 -7 0 -12ZM0 12C4 7 4 5 0 4C-4 5 -4 7 0 12ZM-12 0C-7 4 -5 4 -4 0C-5 -4 -7 -4 -12 0ZM12 0C7 4 5 4 4 0C5 -4 7 -4 12 0Z"/><path transform="rotate(45)" d="M0 -12C4 -7 4 -5 0 -4C-4 -5 -4 -7 0 -12ZM0 12C4 7 4 5 0 4C-4 5 -4 7 0 12ZM-12 0C-7 4 -5 4 -4 0C-5 -4 -7 -4 -12 0ZM12 0C7 4 5 4 4 0C5 -4 7 -4 12 0Z"/></g>
+          <g transform="translate(220 42)"><circle r="15"/><circle r="3.5" stroke="none" style="fill:var(--brass)"/><path d="M0 -12C4 -7 4 -5 0 -4C-4 -5 -4 -7 0 -12ZM0 12C4 7 4 5 0 4C-4 5 -4 7 0 12ZM-12 0C-7 4 -5 4 -4 0C-5 -4 -7 -4 -12 0ZM12 0C7 4 5 4 4 0C5 -4 7 -4 12 0Z"/><path transform="rotate(45)" d="M0 -12C4 -7 4 -5 0 -4C-4 -5 -4 -7 0 -12ZM0 12C4 7 4 5 0 4C-4 5 -4 7 0 12ZM-12 0C-7 4 -5 4 -4 0C-5 -4 -7 -4 -12 0ZM12 0C7 4 5 4 4 0C5 -4 7 -4 12 0Z"/></g>
+          <path d="M130 10C135.5 17 135.5 23 130 29C124.5 23 124.5 17 130 10Z" stroke-width=".6" style="fill:var(--brass);stroke:var(--brass-dark)"/>
           <path d="M108 21H122M138 21H152"/>
         </g>
       </svg>
     </div>
   </div>
-  <div class="lamp" aria-hidden="true"></div>
   </div>
   <div class="intro-text">
     <p class="intro-names">Shriya <span class="amp">&amp;</span> Pratyaksh</p>
@@ -519,12 +530,12 @@ legend { padding: 0; }
   <!-- HOME -->
   <main class="page home" id="page-home" tabindex="-1">
     <svg class="mono" viewBox="0 0 92 92" role="img" aria-label="S P monogram">
-      <circle cx="46" cy="46" r="44" fill="none" stroke="#e0b25c" stroke-width="1.4"/>
-      <circle cx="46" cy="46" r="39.5" fill="none" stroke="#e0b25c" stroke-width="3" stroke-dasharray="3 3.2"/>
-      <circle cx="46" cy="46" r="34" fill="#55131f" stroke="#e0b25c" stroke-width="1"/>
-      <path d="M46 16V76" stroke="#e0b25c" stroke-opacity=".45" stroke-width=".8"/>
-      <text x="43" y="58.5" text-anchor="end" font-family="Rozha One, serif" font-size="36" fill="#f4bb47">S</text>
-      <text x="49" y="58.5" text-anchor="start" font-family="Rozha One, serif" font-size="36" fill="#f4bb47">P</text>
+      <circle cx="46" cy="46" r="44" fill="none" stroke-width="1.4" style="stroke:var(--brass)"/>
+      <circle cx="46" cy="46" r="39.5" fill="none" stroke-width="3" stroke-dasharray="3 3.2" style="stroke:var(--brass)"/>
+      <circle cx="46" cy="46" r="34" stroke-width="1" style="fill:var(--card);stroke:var(--brass)"/>
+      <path d="M46 16V76" stroke-opacity=".45" stroke-width=".8" style="stroke:var(--brass)"/>
+      <text x="43" y="58.5" text-anchor="end" font-family="Rozha One, serif" font-size="36" style="fill:var(--gold)">S</text>
+      <text x="49" y="58.5" text-anchor="start" font-family="Rozha One, serif" font-size="36" style="fill:var(--gold)">P</text>
     </svg>
     <p class="invite-line">Together with their families</p>
     <h1 class="names"><span>Shriya</span><span class="amp">&amp;</span><span>Pratyaksh</span></h1>
@@ -663,7 +674,7 @@ legend { padding: 0; }
     </div>
 
     <div id="rsvp-done-view" class="done" hidden>
-      <svg class="mono" viewBox="0 0 46 28" aria-hidden="true" style="width:80px;height:50px;fill:none;stroke:#e0b25c;stroke-width:1.2;stroke-linejoin:round"><use href="#lotus"/></svg>
+      <svg class="mono" viewBox="0 0 46 28" aria-hidden="true" style="width:80px;height:50px;fill:none;stroke:var(--brass);stroke-width:1.2;stroke-linejoin:round"><use href="#lotus"/></svg>
       <h1 id="done-title" tabindex="-1"></h1>
       <p id="done-line"></p>
       <dl class="done-card" id="done-card"></dl>
@@ -805,7 +816,7 @@ window.addEventListener('hashchange', route);
    Home
    ============================================================ */
 function renderHomeStatic() {
-  $('#hashtag').textContent = CONFIG.hashtag;
+  $('#hashtag').replaceChildren(el('span', { class: 'hash', text: '#' }), CONFIG.hashtag.replace(/^#/, ''));
   const dl = $('#contacts');
   for (const c of CONFIG.contacts) {
     dl.append(el('div', {}, el('dt', { text: c.side }), el('dd', {}, c.who || null, c.who && c.pending ? el('br') : null, c.pending ? el('span', { class: 'tba', text: c.pending }) : null)));
@@ -1215,7 +1226,8 @@ function petals() {
   const W = innerWidth, H = innerHeight;
   c.width = W * dpr; c.height = H * dpr; c.hidden = false;
   const g = c.getContext('2d'); g.scale(dpr, dpr);
-  const cols = ['#f5921e', '#f4bb47', '#e9742a', '#d8324a', '#f7a23b', '#c21f3a'];
+  const css = getComputedStyle(root);
+  const cols = ['--marigold', '--gold', '--marigold', '--rose', '--gold', '--rose-deep'].map(t => css.getPropertyValue(t).trim());
   const N = Math.round(Math.min(90, W / 5));
   const ps = Array.from({ length: N }, () => ({
     x: Math.random() * W, y: -20 - Math.random() * H * .9, s: 7 + Math.random() * 9,

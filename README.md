@@ -11,8 +11,9 @@ This repo is public. Do not put guest data, phone numbers, home addresses or pas
 | File | What it is |
 |---|---|
 | `index.html` | The whole site: doors intro, Home, Functions, RSVP. No build step. |
-| `sw.js`, `manifest.webmanifest`, `icons/` | Home-screen install and opening with no connection. |
-| `fonts/` | Rozha One and Mukta, served from the site itself. |
+| `sw.js`, `manifest.webmanifest` | Home-screen install and opening with no connection. |
+| `fonts/` | Rozha One and Mukta (both SIL Open Font License, from Google Fonts), served from the site itself. |
+| `icons/` | Drawn for this site: the "SP" monogram in Rozha One on the maroon ground, rendered to PNG in Chrome. To be replaced by the invite designer's monogram when it arrives. |
 | `apps-script/Code.gs` | The backend. It is pasted into the Google Sheet, not run from here. |
 
 ## Changing things

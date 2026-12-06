@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-06T15:44:30.019Z",
+        "reason": "agent decided: the only hit is the intro .wall, where the door illustration stands on the floor line by design; it holds no text"
+      }
+    ]
+  }
+}
