@@ -1,0 +1,571 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-06T15:53:16Z",
+  "title": "Design System: Shriya & Pratyaksh",
+  "extensions": {
+    "colorMeta": {
+      "gold": {
+        "role": "primary",
+        "displayName": "Bright Gold",
+        "canonical": "oklch(82.4% 0.144 82)",
+        "tonalRamp": [
+          "#120900",
+          "#342301",
+          "#5a4003",
+          "#835f05",
+          "#b08005",
+          "#d5a649",
+          "#f0cb8a",
+          "#ffeccc"
+        ]
+      },
+      "lacquer": {
+        "role": "primary",
+        "displayName": "Lacquer Red",
+        "canonical": "oklch(41.8% 0.155 22)",
+        "tonalRamp": [
+          "#1f0002",
+          "#4f000a",
+          "#7f151f",
+          "#ad373b",
+          "#d55e5e",
+          "#f68a87",
+          "#fdbfbc",
+          "#fee9e7"
+        ]
+      },
+      "lacquer-deep": {
+        "role": "primary",
+        "displayName": "Lacquer Deep",
+        "canonical": "oklch(37.5% 0.138 22)",
+        "tonalRamp": [
+          "#1e0102",
+          "#4c070e",
+          "#7a1f24",
+          "#a63e40",
+          "#ce6463",
+          "#ef8f8c",
+          "#febfbb",
+          "#ffe9e7"
+        ]
+      },
+      "brass": {
+        "role": "secondary",
+        "displayName": "Foil Brass",
+        "canonical": "oklch(78.8% 0.117 81)",
+        "tonalRamp": [
+          "#130900",
+          "#342301",
+          "#5a4004",
+          "#845f03",
+          "#ac8129",
+          "#cea861",
+          "#eacd99",
+          "#feecce"
+        ]
+      },
+      "brass-dark": {
+        "role": "secondary",
+        "displayName": "Brass Dark",
+        "canonical": "oklch(52.6% 0.094 75)",
+        "tonalRamp": [
+          "#140800",
+          "#372100",
+          "#5e3e01",
+          "#855d1d",
+          "#aa8145",
+          "#cca774",
+          "#e9cca5",
+          "#feecd3"
+        ]
+      },
+      "brass-mid": {
+        "role": "secondary",
+        "displayName": "Brass Mid",
+        "canonical": "oklch(66.3% 0.115 79)",
+        "tonalRamp": [
+          "#130900",
+          "#352200",
+          "#5c3f01",
+          "#855e0a",
+          "#ad802d",
+          "#d0a763",
+          "#eccc9a",
+          "#feeccf"
+        ]
+      },
+      "brass-light": {
+        "role": "secondary",
+        "displayName": "Brass Light",
+        "canonical": "oklch(89.1% 0.103 91)",
+        "tonalRamp": [
+          "#100a00",
+          "#312500",
+          "#544305",
+          "#7c6306",
+          "#a0873a",
+          "#c2ac6c",
+          "#e1d0a0",
+          "#f9eecf"
+        ]
+      },
+      "marigold": {
+        "role": "tertiary",
+        "displayName": "Marigold",
+        "canonical": "oklch(74.8% 0.164 62)",
+        "tonalRamp": [
+          "#160700",
+          "#3b1e01",
+          "#663801",
+          "#945405",
+          "#c57201",
+          "#ec9845",
+          "#fec491",
+          "#feeada"
+        ]
+      },
+      "rose": {
+        "role": "tertiary",
+        "displayName": "Rose",
+        "canonical": "oklch(58.3% 0.200 19)",
+        "tonalRamp": [
+          "#200002",
+          "#4f000f",
+          "#850021",
+          "#bd0d36",
+          "#e74759",
+          "#ff8388",
+          "#febebe",
+          "#fde9e9"
+        ]
+      },
+      "rose-deep": {
+        "role": "tertiary",
+        "displayName": "Rose Deep",
+        "canonical": "oklch(52.8% 0.194 19)",
+        "tonalRamp": [
+          "#200002",
+          "#4f000e",
+          "#850120",
+          "#bb1735",
+          "#e54b58",
+          "#fe8387",
+          "#febebe",
+          "#fee9e8"
+        ]
+      },
+      "leaf": {
+        "role": "tertiary",
+        "displayName": "Mango Leaf",
+        "canonical": "oklch(53.0% 0.120 133)",
+        "tonalRamp": [
+          "#040f00",
+          "#162e00",
+          "#2c5002",
+          "#4a7424",
+          "#6c984b",
+          "#94bc78",
+          "#bddda9",
+          "#e2f6d5"
+        ]
+      },
+      "glow": {
+        "role": "tertiary",
+        "displayName": "Lamp Glow",
+        "canonical": "oklch(96.4% 0.049 92)",
+        "tonalRamp": [
+          "#0e0b03",
+          "#2c2612",
+          "#4d4429",
+          "#706546",
+          "#938969",
+          "#b7ae91",
+          "#d8d1ba",
+          "#f3eee0"
+        ]
+      },
+      "maroon": {
+        "role": "neutral",
+        "displayName": "Night Maroon",
+        "canonical": "oklch(23.4% 0.076 16)",
+        "tonalRamp": [
+          "#160607",
+          "#3d1a1d",
+          "#653538",
+          "#8c5457",
+          "#b2777a",
+          "#d49ea0",
+          "#f0c5c6",
+          "#fee9e9"
+        ]
+      },
+      "maroon-deep": {
+        "role": "neutral",
+        "displayName": "Maroon Deep",
+        "canonical": "oklch(19.4% 0.060 14)",
+        "tonalRamp": [
+          "#140708",
+          "#391d20",
+          "#5f393c",
+          "#85585b",
+          "#aa7b7e",
+          "#cca1a4",
+          "#e9c7c9",
+          "#ffe8e9"
+        ]
+      },
+      "card": {
+        "role": "neutral",
+        "displayName": "Card Maroon",
+        "canonical": "oklch(30.4% 0.096 15)",
+        "tonalRamp": [
+          "#190406",
+          "#42161c",
+          "#6c2f36",
+          "#954d54",
+          "#bb7177",
+          "#dd999d",
+          "#f7c1c4",
+          "#fee9e9"
+        ]
+      },
+      "ivory": {
+        "role": "neutral",
+        "displayName": "Ivory",
+        "canonical": "oklch(95.3% 0.028 81)",
+        "tonalRamp": [
+          "#0e0b06",
+          "#2b261b",
+          "#4c4436",
+          "#6e6554",
+          "#928877",
+          "#b6ad9e",
+          "#d7d0c4",
+          "#f2eee6"
+        ]
+      },
+      "ivory-dim": {
+        "role": "neutral",
+        "displayName": "Ivory Dim",
+        "canonical": "oklch(84.8% 0.049 69)",
+        "tonalRamp": [
+          "#110a03",
+          "#322313",
+          "#55412a",
+          "#796147",
+          "#9d846a",
+          "#c0aa92",
+          "#dfcebb",
+          "#f8ece0"
+        ]
+      },
+      "alert": {
+        "role": "neutral",
+        "displayName": "Blush Alert",
+        "canonical": "oklch(86.4% 0.076 40)",
+        "tonalRamp": [
+          "#160603",
+          "#3c1c11",
+          "#643728",
+          "#8b5744",
+          "#b17a67",
+          "#d3a18f",
+          "#efc7b9",
+          "#fdeae3"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "color-mix(in srgb, #e0b25c 38%, transparent)",
+        "tonalRamp": [
+          "#130900",
+          "#342301",
+          "#5a4004",
+          "#845f03",
+          "#ac8129",
+          "#cea861",
+          "#eacd99",
+          "#feecce"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The couple's names on Home, one per line; a smaller one-line version under the doors."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Page titles on Functions and RSVP; the confirmation title at 2.6rem in gold."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "A function's name inside a card; Home section headings at 1.45rem to 1.6rem."
+      },
+      "numeral": {
+        "displayName": "Numeral",
+        "purpose": "Day numbers in gold with lining figures; countdown at 3.2rem and stepper readout at 1.7rem with tabular figures."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Every sentence, at 17px. Ledes cap at 34ch."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Brass row labels and the who-it-is-for line; hints share the size at weight 400 in Ivory Dim."
+      },
+      "action": {
+        "displayName": "Action",
+        "purpose": "Button and reply-segment text."
+      }
+    },
+    "shadows": [
+      {
+        "name": "button-rest",
+        "value": "0 8px 22px -8px rgb(0 0 0 / .75)",
+        "purpose": "Primary button at rest."
+      },
+      {
+        "name": "button-pressed",
+        "value": "0 3px 10px -6px rgb(0 0 0 / .75)",
+        "purpose": "Primary button while pressed, with a 1px drop and 0.99 scale."
+      },
+      {
+        "name": "card",
+        "value": "0 1px 0 rgb(255 255 255 / .05) inset, 0 14px 26px -18px rgb(0 0 0 / .8)",
+        "purpose": "Function cards, contact card, reply summary."
+      },
+      {
+        "name": "bottom-bar",
+        "value": "0 -12px 24px -14px rgb(0 0 0 / .8)",
+        "purpose": "Separates the fixed bottom bar from scrolling content."
+      },
+      {
+        "name": "gateway-sill",
+        "value": "0 2px 0 var(--brass-dark), 0 16px 28px -8px rgb(0 0 0 / .6)",
+        "purpose": "Under the intro wall's 9px brass sill."
+      },
+      {
+        "name": "quiet-outline",
+        "value": "inset 0 0 0 1.5px var(--brass)",
+        "purpose": "The quiet button's border, drawn as an inset ring."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Press and release on buttons and segments."
+      },
+      {
+        "name": "state",
+        "value": "150ms",
+        "purpose": "Every colour, border and press transition on the three pages."
+      },
+      {
+        "name": "doors-knock",
+        "value": "rotate 0 / -16deg / 9deg, 460ms ease-in-out, 2 iterations",
+        "purpose": "Ring handles knock when the doors are asked to open."
+      },
+      {
+        "name": "doors-swing",
+        "value": "rotateY(84deg) and brightness(.5), 1700ms cubic-bezier(.5, 0, .1, 1), 500ms delay, perspective 900px",
+        "purpose": "Both leaves swing inward on their hinges and darken as they turn away."
+      },
+      {
+        "name": "doors-light",
+        "value": "opacity 0 to 1, 900ms ease-out, 500ms delay",
+        "purpose": "Reveals the system's one gradient behind the leaves."
+      },
+      {
+        "name": "doors-through",
+        "value": "scale(4.2), 1250ms cubic-bezier(.6, 0, .25, 1), starts at 1500ms; intro fades 700ms ease-in after 500ms; ends at 2900ms",
+        "purpose": "The view passes through the arch into Home."
+      },
+      {
+        "name": "petals",
+        "value": "canvas, up to 90 flat petals in marigold, gold, rose and rose-deep, starts at 900ms, fades from 4.2s, gone by 5.4s",
+        "purpose": "Falls once after the doors open."
+      },
+      {
+        "name": "spinner",
+        "value": "spin 800ms linear infinite",
+        "purpose": "Inside the primary button while a reply is sending."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "intro skipped; all durations 0.01ms",
+        "purpose": "Applied under prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "wide",
+        "value": "700px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one Bright Gold action on a view: Open the doors, RSVP, Send my RSVP.",
+      "html": "<button class='ds-btn' type='button'>Send my RSVP</button>",
+      "css": ".ds-btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 56px; padding: 12px 20px; border: 0; border-radius: var(--radius); background: var(--gold); color: var(--maroon); font-family: var(--font-body); font-weight: 700; font-size: 19px; line-height: 1.2; cursor: pointer; box-shadow: 0 8px 22px -8px rgb(0 0 0 / .75); transition: transform .15s var(--ease-out), box-shadow .15s var(--ease-out), background-color .15s; } .ds-btn:hover { background: color-mix(in srgb, var(--gold) 86%, white); } .ds-btn:active { transform: translateY(1px) scale(.99); box-shadow: 0 3px 10px -6px rgb(0 0 0 / .75); } .ds-btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "The second action beside or after a primary: See all the functions, Update my reply.",
+      "html": "<button class='ds-btn-quiet' type='button'>See all the functions</button>",
+      "css": ".ds-btn-quiet { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 56px; padding: 12px 20px; border: 0; border-radius: var(--radius); background: transparent; color: var(--gold); font-family: var(--font-body); font-weight: 700; font-size: 19px; line-height: 1.2; cursor: pointer; box-shadow: inset 0 0 0 1.5px var(--brass); transition: background-color .15s; } .ds-btn-quiet:hover, .ds-btn-quiet:active { background: rgb(224 178 92 / .12); } .ds-btn-quiet:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }"
+    },
+    {
+      "name": "Filter Chips",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Side filter on Functions. The selected chip fills with brass, not gold.",
+      "html": "<div class='ds-chips'><button class='ds-chip' type='button' aria-pressed='true'>All</button><button class='ds-chip' type='button' aria-pressed='false'>Bride's side</button><button class='ds-chip' type='button' aria-pressed='false'>Groom's side</button></div>",
+      "css": ".ds-chips { display: flex; gap: 8px; flex-wrap: wrap; } .ds-chip { min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid var(--hairline); background: transparent; color: var(--ivory); font-family: var(--font-body); font-size: 17px; font-weight: 500; cursor: pointer; transition: background-color .15s, color .15s, border-color .15s; } .ds-chip[aria-pressed='true'] { background: var(--brass); border-color: var(--brass); color: var(--maroon); font-weight: 700; } .ds-chip:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Bold label, Maroon Deep well with a brass border, hint below. Gold border and ring on focus.",
+      "html": "<div class='ds-field'><label for='ds-phone'>Phone number</label><input id='ds-phone' type='tel'><p class='ds-hint'>Use the same number if you change your reply later.</p></div>",
+      "css": ".ds-field { display: grid; gap: 6px; font-family: var(--font-body); font-size: 17px; line-height: 1.5; } .ds-field label { font-weight: 700; color: var(--ivory); } .ds-field input { width: 100%; min-height: 54px; padding: 12px 14px; background: var(--maroon-deep); color: var(--ivory); caret-color: var(--gold); border: 1.5px solid color-mix(in srgb, var(--brass) 55%, transparent); border-radius: var(--radius); font: inherit; } .ds-field input:focus-visible { outline: 3px solid var(--gold); outline-offset: 1px; border-color: var(--gold); } .ds-hint { margin: 0; color: var(--ivory-dim); font-size: 16px; }"
+    },
+    {
+      "name": "Reply Segments",
+      "kind": "input",
+      "refersTo": "segment",
+      "description": "Yes, Maybe, No as three equal tiles. The picked tile fills Bright Gold.",
+      "html": "<div class='ds-seg'><label><input type='radio' name='ds-reply' checked><span>Yes</span></label><label><input type='radio' name='ds-reply'><span>Maybe</span></label><label><input type='radio' name='ds-reply'><span>No</span></label></div>",
+      "css": ".ds-seg { display: grid; gap: 8px; grid-template-columns: repeat(3, 1fr); } .ds-seg label { position: relative; display: block; } .ds-seg input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } .ds-seg span { display: grid; place-items: center; min-height: 60px; padding: 10px 12px; border: 1.5px solid color-mix(in srgb, var(--brass) 55%, transparent); border-radius: var(--radius); background: var(--maroon-deep); color: var(--ivory); font-family: var(--font-body); font-weight: 700; font-size: 19px; line-height: 1.2; transition: background-color .15s, color .15s, border-color .15s, transform .15s var(--ease-out); } .ds-seg input:checked + span { background: var(--gold); border-color: var(--gold); color: var(--maroon); } .ds-seg input:focus-visible + span { outline: 3px solid var(--gold); outline-offset: 3px; } .ds-seg input:active + span { transform: scale(.97); }"
+    },
+    {
+      "name": "Checkbox Row",
+      "kind": "input",
+      "refersTo": "checkbox",
+      "description": "A 44px row with a 26px brass-bordered box that fills gold when ticked; optional second line.",
+      "html": "<label class='ds-tick'><input type='checkbox' checked><span>The Wedding<small>Sat 23 Jan, Reception of barat 8:00 PM</small></span></label>",
+      "css": ".ds-tick { display: flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer; color: var(--ivory); font-family: var(--font-body); font-size: 17px; line-height: 1.5; } .ds-tick input { appearance: none; -webkit-appearance: none; flex: none; width: 26px; height: 26px; margin: 0; border: 1.5px solid var(--brass); border-radius: 6px; background: var(--maroon-deep); display: grid; place-items: center; } .ds-tick input::after { content: ''; width: 13px; height: 7px; border: solid var(--maroon); border-width: 0 0 3px 3px; transform: rotate(-45deg) translate(1px, -1px); opacity: 0; } .ds-tick input:checked { background: var(--gold); border-color: var(--gold); } .ds-tick input:checked::after { opacity: 1; } .ds-tick input:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; } .ds-tick small { display: block; color: var(--ivory-dim); font-size: 17px; }"
+    },
+    {
+      "name": "Function Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "One function inside a day: title, who it is for, description, icon-led facts, text links. Unknown facts are dashed.",
+      "html": "<article class='ds-fn'><h3>Haldi, bride's side</h3><p class='ds-fn-for'>For the bride's side</p><p class='ds-fn-desc'>Turmeric, blessings and a fair amount of mischief.</p><dl><div><svg viewBox='0 0 24 24' aria-hidden='true'><circle cx='12' cy='12' r='8.5'/><path d='M12 7.5V12l3 2'/></svg><dd><span class='ds-tba'>Time to be announced</span></dd></div><div><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M12 21s6.5-6.2 6.5-11A6.5 6.5 0 0 0 5.5 10c0 4.8 6.5 11 6.5 11Z'/><circle cx='12' cy='10' r='2.3'/></svg><dd>Western Court<span class='ds-addr'>Janpath, New Delhi</span></dd></div></dl><a href='#'>Add to calendar</a></article>",
+      "css": ".ds-fn { background: var(--card); border-radius: var(--radius); padding: 20px; color: var(--ivory); font-family: var(--font-body); font-size: 17px; line-height: 1.5; box-shadow: 0 1px 0 rgb(255 255 255 / .05) inset, 0 14px 26px -18px rgb(0 0 0 / .8); } .ds-fn h3 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 25.5px; line-height: 1.1; } .ds-fn p { margin: 0; } .ds-fn-for { color: var(--brass); font-size: 16px; font-weight: 500; margin-top: 4px !important; } .ds-fn-desc { color: var(--ivory-dim); margin-top: 8px !important; } .ds-fn dl { margin: 14px 0 0; display: grid; gap: 10px; } .ds-fn dl div { display: grid; grid-template-columns: 24px 1fr; gap: 10px; align-items: start; } .ds-fn svg { width: 22px; height: 22px; margin-top: 2px; fill: none; stroke: var(--brass); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; } .ds-fn dd { margin: 0; } .ds-addr { display: block; color: var(--ivory-dim); } .ds-tba { border-bottom: 1px dashed var(--brass); color: var(--ivory-dim); } .ds-fn a { min-height: 44px; display: inline-flex; align-items: center; margin-top: 10px; color: var(--gold); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; } .ds-fn a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 4px; }"
+    },
+    {
+      "name": "Bottom Bar",
+      "kind": "nav",
+      "refersTo": "nav-bar",
+      "description": "The only navigation: three equal tabs, gold marker and bold gold label on the current page.",
+      "html": "<nav class='ds-bar'><a href='#' aria-current='page'><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M5 21V11c0-4 3-7 7-8 4 1 7 4 7 8v10M3 21h18M12 21v-7'/></svg>Home</a><a href='#'><svg viewBox='0 0 24 24' aria-hidden='true'><rect x='4' y='5' width='16' height='16' rx='2'/><path d='M4 10h16M8 3v4M16 3v4M8.5 14.5h3M8.5 17.5h7'/></svg>Functions</a><a href='#'><svg viewBox='0 0 24 24' aria-hidden='true'><rect x='3' y='5' width='18' height='14' rx='2'/><path d='M3.5 7l8.5 6.5L20.5 7'/></svg>RSVP</a></nav>",
+      "css": ".ds-bar { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--maroon-deep); border-top: 1px solid var(--hairline); box-shadow: 0 -12px 24px -14px rgb(0 0 0 / .8); } .ds-bar a { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; height: 64px; color: var(--ivory-dim); text-decoration: none; font-family: var(--font-body); font-size: 16px; font-weight: 500; } .ds-bar svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; } .ds-bar a[aria-current='page'] { color: var(--gold); font-weight: 700; } .ds-bar a[aria-current='page']::before { content: ''; position: absolute; top: -1px; left: 28%; right: 28%; height: 3px; background: var(--gold); border-radius: 0 0 3px 3px; } .ds-bar a:hover { color: var(--ivory); } .ds-bar a[aria-current='page']:hover { color: var(--gold); } .ds-bar a:focus-visible { outline: 3px solid var(--gold); outline-offset: -4px; border-radius: 4px; }"
+    },
+    {
+      "name": "Lotus Divider",
+      "kind": "custom",
+      "description": "Section break on Home: a brass outline lotus between two hairlines.",
+      "html": "<div class='ds-lotus' aria-hidden='true'><svg viewBox='0 0 46 28' aria-hidden='true'><path d='M23 3C28 9 28 17 23 23C18 17 18 9 23 3Z'/><path d='M23 23C15 21 10 15 10 8C16 10 20 15 23 23Z'/><path d='M23 23C31 21 36 15 36 8C30 10 26 15 23 23Z'/><path d='M23 23C13 25 5 22 2 15C8 14 16 17 23 23Z'/><path d='M23 23C33 25 41 22 44 15C38 14 30 17 23 23Z'/></svg></div>",
+      "css": ".ds-lotus { display: flex; align-items: center; gap: 14px; margin: 34px 0 26px; color: var(--brass); } .ds-lotus::before, .ds-lotus::after { content: ''; flex: 1; height: 1px; background: var(--hairline); } .ds-lotus svg { width: 46px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linejoin: round; }"
+    },
+    {
+      "name": "Toran Strip",
+      "kind": "custom",
+      "description": "The marigold and mango-leaf garland across the top of every page. Flat fills only.",
+      "html": "<div class='ds-toran' aria-hidden='true'></div>",
+      "css": ".ds-toran { height: 72px; background: var(--toran) repeat-x center top / 96px 72px; }"
+    },
+    {
+      "name": "Monogram",
+      "kind": "custom",
+      "description": "The SP roundel at the head of Home; the same medallion is split across the door leaves.",
+      "html": "<svg class='ds-mono' viewBox='0 0 92 92' role='img' aria-label='S P monogram'><circle cx='46' cy='46' r='44' fill='none' stroke-width='1.4' style='stroke:var(--brass)'/><circle cx='46' cy='46' r='39.5' fill='none' stroke-width='3' stroke-dasharray='3 3.2' style='stroke:var(--brass)'/><circle cx='46' cy='46' r='34' stroke-width='1' style='fill:var(--card);stroke:var(--brass)'/><path d='M46 16V76' stroke-opacity='.45' stroke-width='.8' style='stroke:var(--brass)'/><text x='43' y='58.5' text-anchor='end' font-size='36' style='fill:var(--gold);font-family:var(--font-display)'>S</text><text x='49' y='58.5' text-anchor='start' font-size='36' style='fill:var(--gold);font-family:var(--font-display)'>P</text></svg>",
+      "css": ".ds-mono { width: 92px; height: 92px; display: block; margin: 0 auto; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Printed Gateway",
+    "overview": "The site is a wedding invitation card that happens to open. A Delhi haveli gateway is drawn the way a printer would lay it on card stock: solid lacquer red, foil-gold line, flat fills. The doors, the marigold toran, the spandrel rosettes, the monogram medallion and the lotus divider all share that one register. Nothing is rendered as metal or wood. There are no metal gradients, no sheen, no bevels and no lamp washes in the drawings, and the system grows by drawing more in the same hand, never by adding depth to what is there.\n\nThe doors intro is the one authored moment: the ring handles knock, the leaves swing in, light shows behind them, the view passes through the arch and petals fall once. Behind it are three calm pages (Home, Functions, RSVP) on a deep maroon ground with a faint jaali lattice, a toran strip across the top and a fixed bottom bar. Those pages are plain on purpose. Type is large, targets are large, and unknown facts are marked as unknown.\n\nThe palette is royal red and gold, dark throughout. It is not pastel, and it has no grey: every line, divider and outline is brass.",
+    "keyCharacteristics": [
+      "One drawing register: flat fills in lacquer and maroon, foil-gold line at a constant thin weight.",
+      "One gradient in the whole system, the light behind the opened doors.",
+      "One authored motion sequence (the doors); everything else is a 150ms state change.",
+      "Two type voices: Rozha One for names, headings and numerals; Mukta for the rest, body at 17px.",
+      "Single 560px column, phone first, with every control at least 44px tall.",
+      "Brass hairlines instead of grey rules; dashed brass for anything not yet confirmed."
+    ],
+    "rules": [
+      {
+        "name": "The Brass, Never Grey Rule",
+        "body": "Every line, divider, outline and icon stroke is brass or the brass hairline. There is no grey anywhere in the system, and the scrollbar is brass too.",
+        "section": "colors"
+      },
+      {
+        "name": "The Gold Is The Reply Rule",
+        "body": "A bright gold fill means an action to take or a choice already made: the primary button, the picked segment, the ticked box, the active tab marker. Filters use a brass fill instead, so gold fill stays tied to replying.",
+        "section": "colors"
+      },
+      {
+        "name": "The Dashed Unknown Rule",
+        "body": "A fact that is not confirmed is shown in Ivory Dim with a 1px dashed brass underline (\"Time to be announced\"), and a preview-only notice sits in a 1px dashed brass box. Solid means known. Never show a guess in the solid style.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Voices Rule",
+        "body": "Rozha One sets names, headings and numerals and nothing else; it has one weight, so never fake a bold or an italic. Mukta sets every sentence, label and control. No uppercase transforms and no letter-spacing appear anywhere; labels are sentence case at natural tracking.",
+        "section": "typography"
+      },
+      {
+        "name": "The Seventeen Rule",
+        "body": "Body copy and text typed into fields is 17px. The smallest text in the system is 0.94rem (16px), on the tab labels.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Print Rule",
+        "body": "Anything drawn is solid lacquer and maroon with foil-gold line and flat fills. No metal gradients, sheen, bevels or lamp washes. New ornament is added by drawing more in this register, never by adding depth to an existing drawing.",
+        "section": "elevation"
+      },
+      {
+        "name": "The One Gradient Rule",
+        "body": "The only gradient in the system is the radial light behind the opened doors (Lamp Glow to Bright Gold to Marigold to Lacquer to Maroon Deep). It is hidden until the doors open.",
+        "section": "elevation"
+      },
+      {
+        "name": "The One Moment Rule",
+        "body": "The doors are the single authored sequence: knock (0.46s, twice), swing (1.7s, 84 degrees), light (0.9s), pass through (1.25s, scale 4.2), petals once (about 5 seconds). It plays on a first visit, is skipped when reduced motion is on, and can be replayed from Home. The pages behind it get 150ms colour and press transitions and nothing else.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do draw new ornament as flat fills with thin foil-gold line, in the same hand as the doors, toran, rosettes and lotus.",
+      "Do change colours and fonts only through the named tokens; the palette may be swapped, so nothing should bypass them.",
+      "Do keep one Bright Gold filled button per view, with the second action as a quiet brass-outlined button.",
+      "Do keep body and field text at 17px and every tap target at 44px or taller.",
+      "Do use the brass hairline for dividers and brass for outlines and icon strokes.",
+      "Do mark anything unconfirmed with the dashed brass underline or the dashed brass box.",
+      "Do keep page-level motion to 150ms colour and press transitions, and honour reduced motion.",
+      "Do keep the toran strip at the top of every page and the three-tab bar at the bottom."
+    ],
+    "donts": [
+      "Don't add metal gradients, sheen, bevels, lamp washes, glows or drop shadows to any drawing.",
+      "Don't introduce a second gradient; the light behind the opened doors is the only one.",
+      "Don't add another authored animation; the doors are the one big moment and everything after them stays calm.",
+      "Don't use grey for lines, borders, text or surfaces.",
+      "Don't go pastel; the palette is royal red and gold on dark maroon.",
+      "Don't set sentences or controls in Rozha One, or fake a bold or italic of it.",
+      "Don't add uppercase or letter-spaced labels.",
+      "Don't fill a filter or decoration with Bright Gold; gold fill is for the reply actions and chosen answers.",
+      "Don't show a guessed time, venue or contact in the solid, confirmed style."
+    ]
+  }
+}
