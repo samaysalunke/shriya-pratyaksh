@@ -23,6 +23,10 @@ This repo is public. Do not put guest data, phone numbers, home addresses or pas
 - **Schedule:** the Events tab of the Google Sheet, once the backend is connected. Until then, `CONFIG.events`.
 - After any change to `index.html`, raise `VERSION` in `sw.js` (`sp-v1` to `sp-v2`) so phones pick up the new copy.
 
+### Adding photos
+
+Put the pictures in the `photos` folder and list them in the `photos` line of the `CONFIG` block in `index.html`, for example `{ src: 'photos/one.jpg', alt: 'Shriya and Pratyaksh' }`. The first one shows large in an arch on Home and the rest sit in a row to swipe through. With the list empty, no photo section shows. The repo is public, so only add pictures the couple is happy for anyone to see. Bump `VERSION` in `sw.js` afterwards.
+
 ## Connecting the Google Sheet (steps 2 to 6 of the PRD)
 
 Until this is done the site runs as a preview: it says so on the RSVP page and replies stay on the guest's phone.

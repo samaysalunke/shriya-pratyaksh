@@ -240,6 +240,22 @@ button { cursor: pointer; }
 .lari { position: absolute; top: -26px; width: min(17vw, 66px); height: auto; pointer-events: none; }
 .lari.l { left: var(--gutter); }
 .lari.r { right: var(--gutter); transform: scaleX(-1); }
+/* photos: hidden until CONFIG.photos lists some */
+.photos { margin-top: 32px; }
+.photo-main {
+  display: block; width: min(100%, 300px); aspect-ratio: 3 / 4; margin: 0 auto; object-fit: cover;
+  border-radius: 999px 999px var(--radius) var(--radius);
+  border: 2px solid var(--brass); outline: 1px solid var(--hairline); outline-offset: 6px;
+  background: var(--card);
+}
+.photo-row {
+  display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+  margin: 26px calc(var(--gutter) * -1) 0; padding: 0 var(--gutter) 10px;
+}
+.photo-row img {
+  flex: none; width: 62%; max-width: 300px; aspect-ratio: 3 / 4; object-fit: cover; scroll-snap-align: center;
+  border-radius: var(--radius); border: 1px solid var(--hairline); background: var(--card);
+}
 .diyas { display: block; width: 190px; height: 34px; margin: 30px auto 0; }
 .mono { width: 92px; height: 92px; margin: 6px auto 14px; display: block; }
 .invite-line { color: var(--ivory-dim); }
@@ -584,6 +600,8 @@ legend { padding: 0; }
       <button class="btn btn-quiet" type="button" id="install-go" hidden>Add to home screen</button>
     </div>
 
+    <section class="photos" id="photos" aria-label="Photos" hidden></section>
+
     <div class="lotus" aria-hidden="true"><svg viewBox="0 0 46 28"><use href="#lotus"/></svg></div>
 
     <section class="families" aria-label="The families">
@@ -747,6 +765,10 @@ const CONFIG = {
 
   /* Optional music for the doors. Leave empty for none. */
   music: '',
+  /* Photos of the couple. Put the files in the photos folder and list them here, for example
+     { src: 'photos/one.jpg', alt: 'Shriya and Pratyaksh at the roka' }.
+     The first one is shown large in an arch; the rest sit in a row to swipe through. Leave empty to show none. */
+  photos: [],
 
   contacts: [
     { side: "Bride's side", who: 'Vijay Sahni or Akul Sahni', pending: 'Phone numbers to be added' },
@@ -859,8 +881,23 @@ function drawStrings() {
   });
   $$('.lari').forEach(s => { s.innerHTML = out; });
 }
+function renderPhotos() {
+  const box = $('#photos');
+  const list = (CONFIG.photos || []).filter(p => p && p.src);
+  box.textContent = '';
+  box.hidden = !list.length;
+  if (!list.length) return;
+  const img = (p, cls) => {
+    const i = el('img', { src: p.src, alt: p.alt || '', class: cls, loading: 'lazy', decoding: 'async' });
+    i.addEventListener('error', () => { i.remove(); if (!box.querySelector('img')) box.hidden = true; });
+    return i;
+  };
+  box.append(img(list[0], 'photo-main'));
+  if (list.length > 1) box.append(el('div', { class: 'photo-row' }, ...list.slice(1).map(p => img(p, null))));
+}
 function renderHomeStatic() {
   drawStrings();
+  renderPhotos();
   $('#hashtag').replaceChildren(el('span', { class: 'hash', text: '#' }), CONFIG.hashtag.replace(/^#/, ''));
   const dl = $('#contacts');
   for (const c of CONFIG.contacts) {
