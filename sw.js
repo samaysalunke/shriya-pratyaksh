@@ -1,6 +1,6 @@
 /* Service worker: keeps the site opening with no connection.
    Bump VERSION whenever index.html or an asset changes. */
-const VERSION = 'sp-v3';
+const VERSION = 'sp-v4';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest',
   'fonts/rozha-one.woff2', 'fonts/mukta-400.woff2', 'fonts/mukta-500.woff2', 'fonts/mukta-700.woff2',

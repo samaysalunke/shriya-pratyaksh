@@ -299,6 +299,15 @@ A repeating marigold garland with mango leaves and hanging drops, 72px tall (84p
 ### Lotus divider
 A 46 by 28px five-petal lotus in 1.3px brass outline, centred between two hairlines that run to the column edges. It separates sections on Home and, larger, heads the reply confirmation.
 
+### Marigold strings
+Three strings of marigold heads on a thin brass line hang either side of the monogram on Home, longest at the page edge, each ending in a small brass bell. They sit behind the toran strip, scale with the screen (17vw, 66px at most) and stop above the names. Flat fills only, coloured by the tokens.
+
+### Function emblems
+Each function row carries a 64px medallion at its top right: a Maroon Deep disc with a brass ring and a dashed bead ring, holding one small drawing in 1.5 brass line with a few flat fills (rings, a henna hand, a haldi bowl, the chura bangles, a kalash, a varmala, the sacred fire). The drawing is picked from the function's id and name; anything unmatched gets the lotus. Emblems are decoration and are hidden from screen readers.
+
+### Diya row
+Five small diyas (brass bowl, marigold flame with a gold core) close the Home page above "See the doors again".
+
 ### Monogram
 A 92px roundel: a brass outer ring, a dashed brass bead ring, a Card Maroon disc split by a faint centre line, with "S" and "P" in Rozha One, Bright Gold, either side of it. The same medallion is split across the two door leaves so it parts when they open.
 

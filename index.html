@@ -101,6 +101,7 @@ button { cursor: pointer; }
 .tba { border-bottom: 1px dashed var(--brass); color: var(--ivory-dim); }
 
 .toran {
+  position: relative; z-index: 1;
   height: 72px;
   background: var(--toran) repeat-x center top / 96px 72px;
   margin-top: env(safe-area-inset-top);
@@ -234,7 +235,12 @@ button { cursor: pointer; }
 /* ============================================================
    HOME
    ============================================================ */
-.home { text-align: center; }
+.home { text-align: center; position: relative; }
+/* marigold strings hanging either side of the monogram */
+.lari { position: absolute; top: -26px; width: min(17vw, 66px); height: auto; pointer-events: none; }
+.lari.l { left: var(--gutter); }
+.lari.r { right: var(--gutter); transform: scaleX(-1); }
+.diyas { display: block; width: 190px; height: 34px; margin: 30px auto 0; }
 .mono { width: 92px; height: 92px; margin: 6px auto 14px; display: block; }
 .invite-line { color: var(--ivory-dim); }
 .names { font-size: clamp(3.1rem, 16.5vw, 5.4rem); line-height: .98; margin: 10px 0 14px; color: var(--ivory); }
@@ -306,6 +312,8 @@ button { cursor: pointer; }
 .fn { padding: 20px; }
 .fn + .fn { border-top: 1px solid var(--hairline); }
 .fn h3 { font-size: 1.5rem; color: var(--ivory); }
+.fn-emblem { float: right; width: 64px; height: 64px; margin: -2px 0 8px 14px; }
+.fn-facts { clear: both; }
 .fn-for { color: var(--brass); font-size: .95rem; font-weight: 500; margin-top: 4px; }
 .fn-desc { color: var(--ivory-dim); margin-top: 8px; }
 .fn-facts { margin: 14px 0 0; display: grid; gap: 10px; }
@@ -460,6 +468,25 @@ legend { padding: 0; }
       <circle cx="84" cy="204" r="2.4" stroke-width=".7" style="fill:var(--brass);stroke:var(--brass-dark)"/>
     </symbol>
 
+
+    <!-- One marigold head, a bell and a diya: shared by the strings, the emblems and the diya row -->
+    <g id="genda"><circle r="5.6" style="fill:var(--marigold)"/><circle r="3.7" fill="none" stroke-width="1.3" stroke-dasharray="1.4 1.5" style="stroke:var(--gold)"/><circle r="1.5" style="fill:var(--gold)"/></g>
+    <g id="genda2"><circle r="5.6" style="fill:var(--gold)"/><circle r="3.7" fill="none" stroke-width="1.3" stroke-dasharray="1.4 1.5" style="stroke:var(--marigold)"/><circle r="1.5" style="fill:var(--marigold)"/></g>
+    <g id="bell"><path d="M-5 7c0-5 1.5-8 5-8s5 3 5 8l1.5 2h-13Z" style="fill:var(--brass)"/><circle cy="10.5" r="1.7" style="fill:var(--brass-light)"/></g>
+    <g id="diya">
+      <path d="M0-13c3 4 4.2 5.8 4.2 7.8a4.2 4.2 0 0 1-8.4 0c0-2 1.2-3.8 4.2-7.8Z" style="fill:var(--marigold)"/>
+      <path d="M0-8c1.5 2 2.1 3 2.1 4a2.1 2.1 0 0 1-4.2 0c0-1 .6-2 2.1-4Z" style="fill:var(--gold)"/>
+      <path d="M-11 0h22c0 5.5-4.5 8-11 8s-11-2.5-11-8Z" style="fill:var(--brass)"/>
+      <path d="M-11 0h22" stroke-width="1" style="stroke:var(--brass-dark)"/>
+    </g>
+    <!-- Function emblems, 48 units square -->
+    <symbol id="em-rings" viewBox="7 8 34 34"><circle cx="19" cy="28" r="7.5"/><circle cx="29.5" cy="28" r="7.5"/><path d="M19 20.5l-3.2-3.5 3.2-3.5 3.2 3.5Z" style="fill:var(--gold);stroke:var(--gold)"/></symbol>
+    <symbol id="em-hand" viewBox="7 8 34 34"><path d="M17.5 39c-1.5-3-2-6-2-9v-8a1.6 1.6 0 0 1 3.2 0v5V16a1.6 1.6 0 0 1 3.2 0v9V13.5a1.6 1.6 0 0 1 3.2 0V25 15.5a1.6 1.6 0 0 1 3.2 0V28l2.6-3.4a1.7 1.7 0 0 1 2.8 1.9L29.5 34c-.8 2-1.3 3.4-1.5 5Z"/><circle cx="22" cy="31.5" r="3.6" stroke-width="1.1" stroke-dasharray="1.2 1.3" style="stroke:var(--marigold)"/><circle cx="22" cy="31.5" r="1.4" style="fill:var(--gold);stroke:none"/></symbol>
+    <symbol id="em-haldi" viewBox="7 8 34 34"><path d="M14.5 26c2-4.5 5.5-6 9.5-6s7.5 1.5 9.5 6Z" style="fill:var(--gold);stroke:none"/><path d="M11.5 26h25c0 6.5-5 10.5-12.5 10.5S11.5 32.5 11.5 26ZM19 39.5h10"/><use href="#genda" transform="translate(34.5 15) scale(.62)" style="stroke:none"/></symbol>
+    <symbol id="em-chura" viewBox="7 8 34 34"><ellipse cx="24" cy="17" rx="10.5" ry="4" stroke-width="2.6" style="stroke:var(--rose)"/><ellipse cx="24" cy="22.5" rx="10.5" ry="4" stroke-width="2.6" style="stroke:var(--ivory)"/><ellipse cx="24" cy="28" rx="10.5" ry="4" stroke-width="2.6" style="stroke:var(--rose)"/><path d="M24 32.5v3"/><use href="#bell" transform="translate(24 34.5) scale(.5)" style="stroke:none"/></symbol>
+    <symbol id="em-kalash" viewBox="7 8 34 34"><path d="M19.5 21.5c-4.5-.5-7-3.5-7.5-7.5 4 0 7 2.5 7.5 7.5ZM28.5 21.5c4.5-.5 7-3.5 7.5-7.5-4 0-7 2.5-7.5 7.5Z" style="fill:var(--leaf);stroke:none"/><circle cx="24" cy="16" r="4.6" style="fill:var(--brass-mid);stroke:none"/><path d="M19 21.5h10M17.5 25h13c4 3.5 4 10-1 13.5h-11c-5-3.5-5-10-1-13.5ZM17.5 25l1.5-3.5M30.5 25 29 21.5M15.5 31.5h17"/></symbol>
+    <symbol id="em-garland" viewBox="7 8 34 34"><path d="M15 15.5c0 12.5 3.5 19.5 9 19.5s9-7 9-19.5" stroke-width="5" stroke-dasharray=".1 5.5" style="stroke:var(--marigold)"/><path d="M15 15.5c0 12.5 3.5 19.5 9 19.5s9-7 9-19.5" stroke-width="1.8" stroke-dasharray=".1 5.5" style="stroke:var(--gold)"/><path d="M24 36v1.5"/><use href="#bell" transform="translate(24 36.8) scale(.4)" style="stroke:none"/></symbol>
+    <symbol id="em-fire" viewBox="7 8 34 34"><path d="M24 10.5c4.5 5.5 6.5 8.5 6.5 12.5a6.5 6.5 0 0 1-13 0c0-3 1.5-5 3-8 .8 2 1.8 3 3 3.2 0-2.5 0-4.7.5-7.7Z" style="fill:var(--marigold);stroke:none"/><path d="M24 20.5c2 2 3 3.5 3 5a3 3 0 0 1-6 0c0-1.5 1-3 3-5Z" style="fill:var(--gold);stroke:none"/><path d="M12.5 38h23l-3-6.5h-17ZM18 31.5l1-2.5h10l1 2.5"/><circle cx="12" cy="15" r="1" style="fill:var(--brass-light);stroke:none"/><circle cx="36.5" cy="12.5" r="1" style="fill:var(--brass-light);stroke:none"/><circle cx="38" cy="22" r=".8" style="fill:var(--brass-light);stroke:none"/></symbol>
     <symbol id="lotus" viewBox="0 0 46 28">
       <path d="M23 3C28 9 28 17 23 23C18 17 18 9 23 3Z"/>
       <path d="M23 23C15 21 10 15 10 8C16 10 20 15 23 23Z"/><path d="M23 23C31 21 36 15 36 8C30 10 26 15 23 23Z"/>
@@ -529,6 +556,8 @@ legend { padding: 0; }
 
   <!-- HOME -->
   <main class="page home" id="page-home" tabindex="-1">
+    <svg class="lari l" viewBox="0 0 66 260" aria-hidden="true"></svg>
+    <svg class="lari r" viewBox="0 0 66 260" aria-hidden="true"></svg>
     <svg class="mono" viewBox="0 0 92 92" role="img" aria-label="S P monogram">
       <circle cx="46" cy="46" r="44" fill="none" stroke-width="1.4" style="stroke:var(--brass)"/>
       <circle cx="46" cy="46" r="39.5" fill="none" stroke-width="3" stroke-dasharray="3 3.2" style="stroke:var(--brass)"/>
@@ -578,6 +607,10 @@ legend { padding: 0; }
 
     <p class="hashtag" id="hashtag"></p>
     <p class="hash-note">Tag your photos so we can find them.</p>
+
+    <svg class="diyas" viewBox="0 0 190 34" aria-hidden="true">
+      <use href="#diya" x="19" y="20" transform="translate(4.750 5) scale(.75)"/><use href="#diya" x="57" y="20" transform="translate(14.250 5) scale(.75)"/><use href="#diya" x="95" y="20"/><use href="#diya" x="133" y="20" transform="translate(33.250 5) scale(.75)"/><use href="#diya" x="171" y="20" transform="translate(42.750 5) scale(.75)"/>
+    </svg>
 
     <button class="again" type="button" id="doors-again">See the doors again</button>
   </main>
@@ -774,8 +807,8 @@ const SIDE_LABEL = { all: 'For everyone', bride: "Bride's side", groom: "Groom's
 const icon = (d) => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true'); s.innerHTML = d; return s; };
 const ICONS = {
   time: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
-  place: '<path d="M12 21s6.5-6.2 6.5-11A6.5 6.5 0 0 0 5.500 10c0 4.800 6.500 11 6.500 11Z"/><circle cx="12" cy="10" r="2.300"/>',
-  dress: '<path d="M9 3l3 3 3-3 5 4-2.500 3L16 9v12H8V9l-1.500 1L4 7Z"/>'
+  place: '<path d="M12 21s6.5-6.2 6.5-11A6.5 6.5 0 0 0 5.5 10c0 4.800 6.5 11 6.5 11Z"/><circle cx="12" cy="10" r="2.3"/>',
+  dress: '<path d="M9 3l3 3 3-3 5 4-2.5 3L16 9v12H8V9l-1.5 1L4 7Z"/>'
 };
 
 function parseDate(s) {
@@ -815,7 +848,19 @@ window.addEventListener('hashchange', route);
 /* ============================================================
    Home
    ============================================================ */
+/* Marigold strings: three per side, longest at the edge, each ending in a bell. */
+function drawStrings() {
+  const strings = [[9, 244], [31, 132], [53, 78]];
+  let out = '';
+  strings.forEach(([x, len], i) => {
+    out += '<path d="M' + x + ' 0V' + len + '" stroke-width="1" style="stroke:var(--brass)"/>';
+    for (let y = 16 + i * 5, n = i; y < len - 6; y += 14, n++) out += '<use href="#' + (n % 2 ? 'genda2' : 'genda') + '" x="' + x + '" y="' + y + '"/>';
+    out += '<use href="#bell" x="' + x + '" y="' + len + '"/>';
+  });
+  $$('.lari').forEach(s => { s.innerHTML = out; });
+}
 function renderHomeStatic() {
+  drawStrings();
   $('#hashtag').replaceChildren(el('span', { class: 'hash', text: '#' }), CONFIG.hashtag.replace(/^#/, ''));
   const dl = $('#contacts');
   for (const c of CONFIG.contacts) {
@@ -892,6 +937,24 @@ function renderSchedule() {
   if (!shown.length) host.append(el('p', { class: 'sched-note', text: 'Nothing to show for this side yet.' }));
 }
 
+/* A small drawn emblem for each kind of function, matched on its id and name. */
+const EMBLEMS = [
+  [/sagan|engage|roka|ring/, 'rings'], [/mehe?ndi|henna/, 'hand'], [/haldi/, 'haldi'], [/chu+ra|chooda/, 'chura'],
+  [/janeu|ritual|puja|pooja/, 'kalash'], [/pher|vidai|vivah/, 'fire'], [/wedding|bara+t|shaadi|varmala|reception/, 'garland']
+];
+function emblem(e) {
+  const key = (e.id + ' ' + e.name).toLowerCase();
+  const hit = EMBLEMS.find(([re]) => re.test(key));
+  const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  s.setAttribute('viewBox', '0 0 58 58'); s.setAttribute('aria-hidden', 'true'); s.setAttribute('class', 'fn-emblem');
+  s.innerHTML = '<circle cx="29" cy="29" r="28" stroke-width="1" style="fill:var(--maroon-deep);stroke:var(--brass)"/>' +
+    '<circle cx="29" cy="29" r="24.5" fill="none" stroke-width="1.6" stroke-dasharray="1.600 2.250" style="stroke:var(--brass)" opacity=".7"/>' +
+    (hit
+      ? '<use href="#em-' + hit[1] + '" x="8" y="8" width="42" height="42" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--brass)"/>'
+      : '<use href="#lotus" x="13" y="19" width="32" height="19.5" fill="none" stroke-width="1.3" stroke-linejoin="round" style="stroke:var(--brass)"/>');
+  return s;
+}
+
 function fnRow(e) {
   const facts = el('dl', { class: 'fn-facts' });
   const fact = (ic, label, ...body) => facts.append(el('div', {}, el('dt', {}, icon(ICONS[ic]), el('span', { class: 'sr', text: label })), el('dd', {}, ...body)));
@@ -910,6 +973,7 @@ function fnRow(e) {
   }
   const forLine = (e.side === 'all' ? SIDE_LABEL.all : 'For the ' + SIDE_LABEL[e.side].toLowerCase()) + (e.tentative ? ' · tentative' : '');
   return el('article', { class: 'fn' },
+    emblem(e),
     el('h3', { text: eventLabel(e) }),
     el('p', { class: 'fn-for', text: forLine }),
     e.description ? el('p', { class: 'fn-desc', text: e.description }) : null,
