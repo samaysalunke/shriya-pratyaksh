@@ -92,6 +92,7 @@ body {
 ::selection { background: var(--gold); color: var(--maroon); }
 h1, h2, h3, p { margin: 0; }
 h1, h2, h3 { font-family: var(--font-display); font-weight: 400; line-height: 1.1; text-wrap: balance; }
+p, dd, small { text-wrap: pretty; }
 a { color: var(--gold); text-underline-offset: 3px; text-decoration-thickness: 1px; }
 button, input, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
@@ -119,7 +120,7 @@ button { cursor: pointer; }
 .btn:active { transform: translateY(1px) scale(.99); box-shadow: 0 3px 10px -6px rgb(0 0 0 / .75); }
 .btn[disabled] { background: color-mix(in srgb, var(--gold) 62%, var(--maroon)); cursor: default; }
 .btn-quiet, .btn-quiet:active {
-  background: transparent; color: var(--gold);
+  background: transparent; color: var(--ivory);
   box-shadow: inset 0 0 0 1.5px var(--brass);
 }
 .btn-quiet:active { background: color-mix(in srgb, var(--brass) 12%, transparent); }
@@ -228,7 +229,7 @@ button { cursor: pointer; }
 .bar a[aria-current="page"]::before { content: ""; position: absolute; top: -1px; left: 28%; right: 28%; height: 3px; background: var(--gold); border-radius: 0 0 3px 3px; }
 .bar a:focus-visible { outline-offset: -4px; }
 
-.lotus { display: flex; align-items: center; gap: 14px; margin: 34px 0 26px; color: var(--brass); }
+.lotus { display: flex; align-items: center; gap: 14px; margin: 44px 0 28px; color: var(--brass); }
 .lotus::before, .lotus::after { content: ""; flex: 1; height: 1px; background: var(--hairline); }
 .lotus svg { width: 46px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linejoin: round; }
 
@@ -262,29 +263,18 @@ button { cursor: pointer; }
 .names { font-size: clamp(3.1rem, 16.5vw, 5.4rem); line-height: .98; margin: 10px 0 14px; color: var(--ivory); }
 .names span { display: block; }
 .names .amp { font-size: .5em; color: var(--brass); line-height: 1.5; }
-.when { font-size: 1.22rem; font-weight: 500; color: var(--gold); }
-.where { color: var(--ivory-dim); }
-
-.count {
-  margin: 26px auto 24px;
-  display: flex; align-items: baseline; justify-content: center; gap: 14px; flex-wrap: wrap;
-  font-variant-numeric: tabular-nums;
-}
-.count b { font-family: var(--font-display); font-weight: 400; font-size: 3.2rem; line-height: 1; color: var(--ivory); }
-.count .unit { display: inline-flex; align-items: baseline; gap: 6px; color: var(--ivory-dim); }
-.count .tail { flex-basis: 100%; color: var(--ivory-dim); }
-.count.single .tail { flex-basis: auto; }
-.count.single { gap: 0 .45em; }
-.count.single .unit { gap: .45em; }
-
-.home-actions { display: grid; gap: 12px; }
-.replied-note { color: var(--ivory-dim); font-size: .95rem; margin-top: -2px; }
+/* when and where lead; the countdown is one quiet line under the buttons */
+.when { font-size: 1.3rem; font-weight: 500; color: var(--ivory); }
+.wed-line { color: var(--ivory-dim); max-width: 34ch; margin: 6px auto 0; text-wrap: balance; }
+.wed-line strong { color: var(--ivory); font-weight: 500; white-space: nowrap; }
+.home-actions { display: grid; gap: 12px; margin-top: 22px; }
+.count { margin-top: 16px; color: var(--ivory-dim); font-variant-numeric: tabular-nums; }
+.count b { font-weight: 500; color: var(--ivory); }
 
 .families { display: grid; gap: 18px; }
-.families h2 { font-size: 1.6rem; color: var(--brass); }
-.families p { color: var(--ivory-dim); }
+.families p { color: var(--ivory-dim); text-wrap: balance; }
+.families .fam-name { font-family: var(--font-display); font-size: 1.45rem; line-height: 1.1; color: var(--ivory); margin-bottom: 2px; }
 .families strong { color: var(--ivory); font-weight: 500; }
-.blessing { color: var(--ivory-dim); }
 
 .call { background: var(--card); border-radius: var(--radius); padding: 20px; text-align: left; box-shadow: 0 1px 0 rgb(255 255 255 / .05) inset, 0 14px 26px -18px rgb(0 0 0 / .8); }
 .call h2 { font-size: 1.45rem; margin-bottom: 8px; }
@@ -292,8 +282,7 @@ button { cursor: pointer; }
 .call dt { color: var(--brass); font-size: .95rem; font-weight: 500; }
 .call dd { margin: 0; }
 
-.hashtag { font-family: var(--font-display); font-size: clamp(1.35rem, 6.6vw, 2rem); color: var(--gold); overflow-wrap: anywhere; margin-top: 30px; }
-.hashtag .hash { font-family: var(--font-body); font-weight: 700; font-size: .9em; margin-right: .04em; }
+.hashtag { font-weight: 700; font-size: 1.12rem; color: var(--ivory); overflow-wrap: anywhere; margin-top: 40px; }
 .hash-note { color: var(--ivory-dim); font-size: .95rem; }
 .again { margin-top: 26px; background: none; border: 0; color: var(--ivory-dim); text-decoration: underline; text-underline-offset: 3px; min-height: 44px; padding: 0 12px; }
 
@@ -311,7 +300,7 @@ button { cursor: pointer; }
 /* ============================================================
    FUNCTIONS
    ============================================================ */
-.chips { display: flex; gap: 8px; margin-bottom: 22px; flex-wrap: wrap; }
+.chips { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
 .chip {
   min-height: 44px; padding: 0 18px; border-radius: 999px;
   border: 1.5px solid var(--hairline); background: transparent; color: var(--ivory);
@@ -320,15 +309,32 @@ button { cursor: pointer; }
 }
 .chip[aria-pressed="true"] { background: var(--brass); border-color: var(--brass); color: var(--maroon); font-weight: 700; }
 
-.day { margin-bottom: 26px; }
-.day-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 10px; }
-.day-num { font-family: var(--font-display); font-size: 2.6rem; line-height: 1; color: var(--gold); font-variant-numeric: lining-nums; }
-.day-name { color: var(--ivory-dim); font-weight: 500; }
+/* the week at a glance: one line per function, tap to jump to it */
+.glance { list-style: none; margin: 0 0 34px; padding: 0; border-top: 1px solid var(--hairline); }
+.glance li { border-bottom: 1px solid var(--hairline); }
+.glance button {
+  display: grid; grid-template-columns: 5.4em 1fr auto; gap: 12px; align-items: baseline;
+  width: 100%; min-height: 44px; padding: 9px 0; background: none; border: 0; text-align: left;
+}
+.glance .g-date, .glance .g-time { color: var(--ivory-dim); }
+.glance .g-name { font-weight: 500; }
+.glance .g-time { text-align: right; white-space: nowrap; }
+.glance .lead .g-name { font-weight: 700; }
+.glance .lead .g-date, .glance .lead .g-time { color: var(--ivory); }
+
+.day { margin-bottom: 34px; }
+.day-name { font-size: clamp(1.6rem, 7.4vw, 1.9rem); color: var(--ivory); margin-bottom: 12px; font-variant-numeric: lining-nums; }
 .day-list { background: var(--card); border-radius: var(--radius); box-shadow: 0 1px 0 rgb(255 255 255 / .05) inset, 0 14px 26px -18px rgb(0 0 0 / .8); }
-.fn { padding: 20px; }
+.day-list + .day-list { margin-top: 12px; }
+/* the wedding itself: its own card with a brass ring, larger title and facts */
+.day-list.lead { box-shadow: inset 0 0 0 1.5px var(--brass), 0 14px 26px -18px rgb(0 0 0 / .8); }
+.fn { padding: 20px; scroll-margin-top: 16px; }
 .fn + .fn { border-top: 1px solid var(--hairline); }
-.fn h3 { font-size: 1.5rem; color: var(--ivory); }
-.fn-emblem { float: right; width: 64px; height: 64px; margin: -2px 0 8px 14px; }
+.fn h3 { font-size: 1.3rem; color: var(--ivory); }
+.fn-emblem { float: right; width: 52px; height: 52px; margin: -2px 0 8px 14px; }
+.lead .fn h3 { font-size: 1.5rem; }
+.lead .fn-emblem { width: 64px; height: 64px; }
+.lead .fn-facts dd { font-size: 1.12rem; }
 .fn-facts { clear: both; }
 .fn-for { color: var(--brass); font-size: .95rem; font-weight: 500; margin-top: 4px; }
 .fn-desc { color: var(--ivory-dim); margin-top: 8px; }
@@ -336,14 +342,16 @@ button { cursor: pointer; }
 .fn-facts div { display: grid; grid-template-columns: 24px 1fr; gap: 10px; align-items: start; }
 .fn-facts svg { width: 22px; height: 22px; margin-top: 2px; fill: none; stroke: var(--brass); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .fn-facts dt { grid-column: 1; }
-.fn-facts dd { margin: 0; grid-column: 2; }
-.fn-facts .addr { display: block; color: var(--ivory-dim); }
+.fn-facts dd { margin: 0; grid-column: 2; font-weight: 500; }
+.fn-facts .addr { display: block; color: var(--ivory-dim); font-size: 1rem; font-weight: 400; }
+.fn-facts .tba { font-weight: 400; }
 .fn-links { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 10px; }
 .fn-links a, .fn-links button {
   min-height: 44px; display: inline-flex; align-items: center; gap: 6px;
   background: none; border: 0; padding: 0; color: var(--gold); font-weight: 500;
   text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px;
 }
+#sched-rsvp { margin-top: 4px; }
 .sched-note { color: var(--ivory-dim); font-size: .95rem; margin-bottom: 14px; }
 .skeleton { height: 150px; border-radius: var(--radius); background: var(--card); margin-bottom: 18px; opacity: .55; display: grid; place-items: center; color: var(--ivory-dim); }
 
@@ -359,7 +367,7 @@ input[type="text"], input[type="tel"], input[type="email"], textarea {
   width: 100%; min-height: 54px; padding: 12px 14px;
   background: var(--maroon-deep); color: var(--ivory);
   border: 1.5px solid color-mix(in srgb, var(--brass) 55%, transparent); border-radius: var(--radius);
-  font-size: 17px;
+  font-size: 1rem;
 }
 textarea { min-height: 96px; resize: vertical; }
 input::placeholder, textarea::placeholder { color: var(--ivory-dim); opacity: 1; }
@@ -403,6 +411,12 @@ legend { padding: 0; }
 .fn-ticks .tick { padding: 8px 0; }
 .fn-ticks .tick + .tick { border-top: 1px solid var(--hairline); }
 .hp { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+/* Send stays in reach above the bar once a reply is chosen */
+.send-dock { margin: -10px calc(var(--gutter) * -1); padding: 12px var(--gutter); }
+form.answered .send-dock {
+  position: sticky; bottom: calc(var(--bar-h) + env(safe-area-inset-bottom)); z-index: 5;
+  background: var(--maroon); border-top: 1px solid var(--hairline);
+}
 
 .form-error { border: 1.5px solid var(--alert); border-radius: var(--radius); padding: 14px 16px; color: var(--alert); font-weight: 500; }
 .privacy { color: var(--ivory-dim); font-size: .95rem; text-align: center; }
@@ -425,6 +439,17 @@ legend { padding: 0; }
 }
 @media (min-width: 700px) {
   .toran { background-size: 112px 84px; height: 84px; }
+}
+/* Short screens (small phones, in-app browsers): keep RSVP above the bar on Home */
+@media (max-height: 700px) {
+  .mono { width: 60px; height: 60px; margin: 2px auto 8px; }
+  .names { font-size: clamp(2.6rem, 14vw, 5.4rem); margin: 6px 0 10px; }
+  .names .amp { line-height: 1.2; }
+  .home-actions { margin-top: 16px; }
+}
+/* With the keyboard up there is no room for a pinned Send */
+@media (max-height: 520px) {
+  form.answered .send-dock { position: static; }
 }
 </style>
 </head>
@@ -522,13 +547,13 @@ legend { padding: 0; }
         <div class="leafdoor l">
           <svg viewBox="0 0 110 354" preserveAspectRatio="none">
             <use href="#leaf"/>
-            <text x="107" y="162" text-anchor="end" font-family="Rozha One, serif" font-size="20.5" style="fill:var(--gold)">S</text>
+            <text x="107" y="162" text-anchor="end" font-family="Rozha One, serif" font-size="20.5" style="fill:var(--brass)">S</text>
           </svg>
         </div>
         <div class="leafdoor r">
           <svg viewBox="0 0 110 354" preserveAspectRatio="none">
             <g transform="translate(110 0) scale(-1 1)"><use href="#leaf"/></g>
-            <text x="3" y="162" text-anchor="start" font-family="Rozha One, serif" font-size="20.5" style="fill:var(--gold)">P</text>
+            <text x="3" y="162" text-anchor="start" font-family="Rozha One, serif" font-size="20.5" style="fill:var(--brass)">P</text>
           </svg>
         </div>
       </div>
@@ -560,7 +585,7 @@ legend { padding: 0; }
   </div>
   <div class="intro-text">
     <p class="intro-names">Shriya <span class="amp">&amp;</span> Pratyaksh</p>
-    <p class="intro-when">19–24 January 2027 · Delhi</p>
+    <p class="intro-when">19 to 24 January 2027 · Delhi</p>
     <button class="btn" id="open-doors" type="button">Open the doors</button>
   </div>
 </div>
@@ -579,41 +604,36 @@ legend { padding: 0; }
       <circle cx="46" cy="46" r="39.5" fill="none" stroke-width="3" stroke-dasharray="3 3.2" style="stroke:var(--brass)"/>
       <circle cx="46" cy="46" r="34" stroke-width="1" style="fill:var(--card);stroke:var(--brass)"/>
       <path d="M46 16V76" stroke-opacity=".45" stroke-width=".8" style="stroke:var(--brass)"/>
-      <text x="43" y="58.5" text-anchor="end" font-family="Rozha One, serif" font-size="36" style="fill:var(--gold)">S</text>
-      <text x="49" y="58.5" text-anchor="start" font-family="Rozha One, serif" font-size="36" style="fill:var(--gold)">P</text>
+      <text x="43" y="58.5" text-anchor="end" font-family="Rozha One, serif" font-size="36" style="fill:var(--brass)">S</text>
+      <text x="49" y="58.5" text-anchor="start" font-family="Rozha One, serif" font-size="36" style="fill:var(--brass)">P</text>
     </svg>
     <p class="invite-line">Together with their families</p>
     <h1 class="names"><span>Shriya</span><span class="amp">&amp;</span><span>Pratyaksh</span></h1>
-    <p class="when">19 to 24 January 2027</p>
-    <p class="where">Delhi</p>
-
-    <p class="count" id="count" aria-live="off"></p>
+    <p class="when">19 to 24 January 2027 · Delhi</p>
+    <p class="wed-line" id="wed-line" hidden></p>
 
     <div class="home-actions">
       <a class="btn" id="home-rsvp" href="#rsvp">RSVP</a>
       <a class="btn btn-quiet" href="#schedule">See all the functions</a>
     </div>
 
-    <div class="install" id="install" hidden>
-      <p id="install-text"></p>
-      <button class="x" type="button" id="install-close" aria-label="Hide this tip"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg></button>
-      <button class="btn btn-quiet" type="button" id="install-go" hidden>Add to home screen</button>
-    </div>
+    <p class="count" id="count" aria-live="off"></p>
 
     <section class="photos" id="photos" aria-label="Photos" hidden></section>
 
     <div class="lotus" aria-hidden="true"><svg viewBox="0 0 46 28"><use href="#lotus"/></svg></div>
 
-    <section class="families" aria-label="The families">
+    <section class="families" aria-labelledby="fam-h">
+      <h2 class="sr" id="fam-h">The families</h2>
       <div>
-        <h2>Shriya</h2>
+        <p class="fam-name">Shriya</p>
         <p>daughter of <strong>Smt. Vini Sahni</strong> and <strong>Shri Vijay Sahni</strong></p>
       </div>
       <div>
-        <h2>Pratyaksh</h2>
+        <p class="fam-name">Pratyaksh</p>
         <p>son of <strong>Smt. Poonam Sharma</strong> and <strong>Shri Anil Kumar Sharma</strong></p>
       </div>
-      <p class="blessing">With the blessings of Late Smt. Mohini Sahni and Late Shri Shiv Shyam Sahni</p>
+      <p>With the blessings of Late Smt. Mohini Sahni and Late Shri Shiv Shyam Sahni</p>
     </section>
 
     <div class="lotus" aria-hidden="true"><svg viewBox="0 0 46 28"><use href="#lotus"/></svg></div>
@@ -622,6 +642,12 @@ legend { padding: 0; }
       <h2 id="call-h">Who to call</h2>
       <dl id="contacts"></dl>
     </section>
+
+    <div class="install" id="install" hidden>
+      <p id="install-text"></p>
+      <button class="x" type="button" id="install-close" aria-label="Hide this tip"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg></button>
+      <button class="btn btn-quiet" type="button" id="install-go" hidden>Add to home screen</button>
+    </div>
 
     <p class="hashtag" id="hashtag"></p>
     <p class="hash-note">Tag your photos so we can find them.</p>
@@ -643,7 +669,9 @@ legend { padding: 0; }
       <button class="chip" type="button" data-side="groom" aria-pressed="false">Groom's side</button>
     </div>
     <p class="sched-note" id="sched-note" hidden></p>
+    <ul class="glance" id="glance" aria-label="The week at a glance" hidden></ul>
     <div id="days" aria-live="polite"></div>
+    <a class="btn" id="sched-rsvp" href="#rsvp">RSVP</a>
   </main>
 
   <!-- RSVP -->
@@ -653,7 +681,16 @@ legend { padding: 0; }
       <p class="page-lede">It takes under a minute. You can change your reply later.</p>
       <p class="preview-note" id="preview-note" hidden>This is a preview. Replies are saved on this phone only and do not reach the families yet.</p>
 
-      <form id="rsvp" novalidate>
+      <form id="rsvp-form" novalidate>
+        <fieldset data-f="reply">
+          <legend class="sr">Will you join us?</legend>
+          <div class="seg three">
+            <label><input type="radio" name="reply" value="yes"><span>Yes</span></label>
+            <label><input type="radio" name="reply" value="maybe"><span>Maybe</span></label>
+            <label><input type="radio" name="reply" value="no"><span>No</span></label>
+          </div>
+        </fieldset>
+
         <div class="field" data-f="name">
           <label for="f-name">Your name</label>
           <input id="f-name" name="name" type="text" autocomplete="name" autocapitalize="words" maxlength="80" required>
@@ -665,28 +702,10 @@ legend { padding: 0; }
           <p class="hint" id="h-phone">Use the same number if you change your reply later.</p>
         </div>
 
-        <div class="field" data-f="email">
-          <label for="f-email">Email <span class="opt">(optional, for reminders)</span></label>
-          <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" maxlength="120">
-          <label class="tick">
-            <input type="checkbox" name="remind" id="f-remind" checked>
-            <span>Email me a reminder before each function</span>
-          </label>
-        </div>
-
         <div class="hp" aria-hidden="true">
           <label for="f-website">Leave this empty</label>
           <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
         </div>
-
-        <fieldset data-f="reply">
-          <legend class="legend">Will you come?</legend>
-          <div class="seg three">
-            <label><input type="radio" name="reply" value="yes"><span>Yes</span></label>
-            <label><input type="radio" name="reply" value="maybe"><span>Maybe</span></label>
-            <label><input type="radio" name="reply" value="no"><span>No</span></label>
-          </div>
-        </fieldset>
 
         <div class="more" id="more" hidden>
           <div class="field">
@@ -713,13 +732,22 @@ legend { padding: 0; }
           </fieldset>
         </div>
 
+        <div class="field" data-f="email">
+          <label for="f-email">Email <span class="opt">(optional, for reminders)</span></label>
+          <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" maxlength="120">
+          <label class="tick">
+            <input type="checkbox" name="remind" id="f-remind" checked>
+            <span>Email me a reminder before each function</span>
+          </label>
+        </div>
+
         <div class="field">
           <label for="f-note">A note for the couple <span class="opt">(optional)</span></label>
           <textarea id="f-note" name="note" maxlength="600" rows="3"></textarea>
         </div>
 
         <p class="form-error" id="form-error" role="alert" hidden></p>
-        <button class="btn" type="submit" id="send">Send my RSVP</button>
+        <div class="send-dock"><button class="btn" type="submit" id="send">Send my RSVP</button></div>
         <p class="privacy">Your details are shared with the two families only.</p>
       </form>
     </div>
@@ -846,6 +874,10 @@ function parseStart(time) {
   let h = +m[1] % 12; if (/pm/i.test(m[3])) h += 12;
   return { h, min: +(m[2] || 0) };
 }
+const clock = (s) => (s.h % 12 || 12) + ':' + String(s.min).padStart(2, '0') + ' ' + (s.h < 12 ? 'AM' : 'PM');
+const shortDay = (p) => DAYS[p.dow].slice(0, 3) + ' ' + p.d + ' ' + MONTHS[p.m - 1].slice(0, 3);
+const longDay = (p) => DAYS[p.dow] + ' ' + p.d + ' ' + MONTHS[p.m - 1];
+const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const mapLink = (e) => e.map || (e.venue && e.address ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(e.venue + ', ' + e.address) : '');
 const eventLabel = (e) => e.side === 'all' ? e.name : e.name + ', ' + SIDE_LABEL[e.side].toLowerCase();
 
@@ -898,7 +930,7 @@ function renderPhotos() {
 function renderHomeStatic() {
   drawStrings();
   renderPhotos();
-  $('#hashtag').replaceChildren(el('span', { class: 'hash', text: '#' }), CONFIG.hashtag.replace(/^#/, ''));
+  $('#hashtag').textContent = CONFIG.hashtag;
   const dl = $('#contacts');
   for (const c of CONFIG.contacts) {
     dl.append(el('div', {}, el('dt', { text: c.side }), el('dd', {}, c.who || null, c.who && c.pending ? el('br') : null, c.pending ? el('span', { class: 'tba', text: c.pending }) : null)));
@@ -910,25 +942,34 @@ function tickCountdown() {
   const target = Date.parse(CONFIG.weddingAt);
   const detailFrom = Date.parse(CONFIG.detailFrom);
   const IST = 5.5 * 3600e3, DAY = 86400e3;
-  const unit = (n, label) => el('span', { class: 'unit' }, el('b', { text: String(n) }), label);
+  const part = (n, one, many) => [el('b', { text: String(n) }), ' ' + (n === 1 ? one : many)];
   box.textContent = '';
-  box.className = 'count';
-  if (now >= target + DAY) { box.classList.add('single'); box.append(el('span', { class: 'tail', text: 'Married on 23 January 2027' })); return; }
-  if (now >= target) { box.classList.add('single'); box.append(el('span', { class: 'tail', text: 'Today is the day.' })); return; }
+  if (now >= target + DAY) { box.textContent = 'Married on 23 January 2027'; return; }
+  if (now >= target) { box.textContent = 'Today is the day.'; return; }
   if (now < detailFrom) {
     const days = Math.floor((target + IST) / DAY) - Math.floor((now + IST) / DAY);
-    box.classList.add('single');
-    box.append(unit(days, days === 1 ? 'day' : 'days'), el('span', { class: 'tail', text: 'to the wedding' }));
+    box.append(...part(days, 'day', 'days'), ' to the wedding');
     return;
   }
   const left = target - now;
   const d = Math.floor(left / DAY), h = Math.floor(left % DAY / 3600e3), m = Math.floor(left % 3600e3 / 60e3);
-  box.append(unit(d, d === 1 ? 'day' : 'days'), unit(h, h === 1 ? 'hour' : 'hours'), unit(m, m === 1 ? 'minute' : 'minutes'), el('span', { class: 'tail', text: 'to the wedding' }));
+  box.append(...part(d, 'day', 'days'), ', ', ...part(h, 'hour', 'hours'), ', ', ...part(m, 'minute', 'minutes'), ' to the wedding');
+}
+/* The one line on Home that says when and where the wedding itself is. */
+function renderWedLine() {
+  const box = $('#wed-line');
+  const e = leadEvent();
+  const p = e && parseDate(e.date);
+  box.hidden = !p;
+  if (!p) return;
+  const s = parseStart(e.time);
+  box.replaceChildren('The wedding is on ', el('strong', { text: longDay(p) }), (s ? ', ' + clock(s) : '') + (e.venue ? ' at ' + e.venue : '') + '.');
 }
 function renderHomeRsvp() {
   const saved = store.get('sp.rsvp');
-  const b = $('#home-rsvp');
-  b.textContent = saved ? 'You said ' + saved.reply + ' · update my RSVP' : 'RSVP';
+  const label = saved ? 'You said ' + saved.reply + ' · update my RSVP' : 'RSVP';
+  $('#home-rsvp').textContent = label;
+  $('#sched-rsvp').textContent = label;
 }
 
 /* ============================================================
@@ -948,30 +989,64 @@ function cleanEvents(list) {
   return out.length ? out : null;
 }
 
+/* The wedding itself: the function every guest needs. It leads its day and the glance list. */
+function leadEvent() {
+  const day = new Date(Date.parse(CONFIG.weddingAt) + 5.5 * 3600e3).toISOString().slice(0, 10);
+  return EVENTS.find(e => e.id === 'wedding') || EVENTS.find(e => e.date === day && e.side === 'all') || null;
+}
+
 function renderSchedule() {
   const host = $('#days');
   host.textContent = '';
+  const lead = leadEvent();
+  const rank = (e) => e === lead ? 0 : e.side === 'all' ? 1 : 2;
   const shown = EVENTS.filter(e => sideFilter === 'all' || e.side === 'all' || e.side === sideFilter);
+  const dated = shown.filter(e => parseDate(e.date)).sort((a, b) => a.date.localeCompare(b.date) || rank(a) - rank(b));
+  const undated = shown.filter(e => !parseDate(e.date));
   const groups = new Map();
-  for (const e of shown.filter(e => parseDate(e.date)).sort((a, b) => a.date.localeCompare(b.date))) {
+  for (const e of dated) {
     if (!groups.has(e.date)) groups.set(e.date, []);
     groups.get(e.date).push(e);
   }
-  const undated = shown.filter(e => !parseDate(e.date));
+  const cards = (list) => {
+    const rest = list.filter(e => e !== lead);
+    return [
+      list.includes(lead) ? el('div', { class: 'day-list lead' }, fnRow(lead)) : null,
+      rest.length ? el('div', { class: 'day-list' }, ...rest.map(fnRow)) : null
+    ];
+  };
   for (const [date, list] of groups) {
-    const p = parseDate(date);
-    host.append(el('section', { class: 'day' },
-      el('div', { class: 'day-head' },
-        el('span', { class: 'day-num', text: String(p.d) }),
-        el('h2', { class: 'day-name', style: 'font:inherit;font-weight:500', text: MONTHS[p.m - 1] + ' · ' + DAYS[p.dow] })),
-      el('div', { class: 'day-list' }, ...list.map(fnRow))));
+    host.append(el('section', { class: 'day' }, el('h2', { class: 'day-name', text: longDay(parseDate(date)) }), ...cards(list)));
   }
   if (undated.length) {
-    host.append(el('section', { class: 'day' },
-      el('div', { class: 'day-head' }, el('h2', { class: 'day-num', style: 'font-size:1.9rem', text: 'Date soon' })),
-      el('div', { class: 'day-list' }, ...undated.map(fnRow))));
+    host.append(el('section', { class: 'day' }, el('h2', { class: 'day-name' }, el('span', { class: 'tba', text: 'Date soon' })), ...cards(undated)));
   }
   if (!shown.length) host.append(el('p', { class: 'sched-note', text: 'Nothing to show for this side yet.' }));
+  renderGlance([...dated, ...undated], lead);
+}
+
+function renderGlance(list, lead) {
+  const host = $('#glance');
+  host.hidden = !list.length;
+  let prev = null;
+  host.replaceChildren(...list.map(e => {
+    const p = parseDate(e.date);
+    const day = p ? shortDay(p) : 'Date soon';
+    const s = parseStart(e.time);
+    const time = s ? clock(s) : e.time;
+    const b = el('button', { type: 'button', 'aria-label': [day, eventLabel(e), time || 'time to be announced'].join(', ') },
+      el('span', { class: 'g-date' }, day === prev ? null : p ? day : el('span', { class: 'tba', text: day })),
+      el('span', { class: 'g-name', text: eventLabel(e) }),
+      el('span', { class: 'g-time' }, time || el('span', { class: 'tba', text: 'To come' })));
+    prev = day;
+    b.addEventListener('click', () => {
+      const t = document.getElementById('fn-' + e.id);
+      if (!t) return;
+      t.scrollIntoView({ block: 'start', behavior: calm() ? 'auto' : 'smooth' });
+      t.focus({ preventScroll: true });
+    });
+    return el('li', { class: e === lead ? 'lead' : null }, b);
+  }));
 }
 
 /* A small drawn emblem for each kind of function, matched on its id and name. */
@@ -1003,16 +1078,16 @@ function fnRow(e) {
   const links = el('div', { class: 'fn-links' });
   const m = mapLink(e);
   if (m) links.append(el('a', { href: m, target: '_blank', rel: 'noopener', text: 'Open in Maps' }));
-  if (parseDate(e.date) && !e.tentative) {
+  if (parseDate(e.date) && e.time && !e.tentative) {
     const b = el('button', { type: 'button', text: 'Add to calendar' });
     b.addEventListener('click', () => addToCalendar(e));
     links.append(b);
   }
-  const forLine = (e.side === 'all' ? SIDE_LABEL.all : 'For the ' + SIDE_LABEL[e.side].toLowerCase()) + (e.tentative ? ' · tentative' : '');
-  return el('article', { class: 'fn' },
+  const forLine = e.side === 'all' ? SIDE_LABEL.all : 'For the ' + SIDE_LABEL[e.side].toLowerCase();
+  return el('article', { class: 'fn', id: 'fn-' + e.id, tabindex: '-1' },
     emblem(e),
-    el('h3', { text: eventLabel(e) }),
-    el('p', { class: 'fn-for', text: forLine }),
+    el('h3', { text: e.name }),
+    el('p', { class: 'fn-for' }, forLine, e.tentative ? ' · ' : null, e.tentative ? el('span', { class: 'tba', text: 'tentative' }) : null),
     e.description ? el('p', { class: 'fn-desc', text: e.description }) : null,
     facts, links.childNodes.length ? links : null);
 }
@@ -1045,6 +1120,7 @@ async function loadSchedule() {
     note.hidden = false;
   }
   renderSchedule();
+  renderWedLine();
   buildFunctionTicks();
 }
 
@@ -1093,7 +1169,7 @@ function addToCalendar(e) {
 /* ============================================================
    RSVP
    ============================================================ */
-const form = $('#rsvp');
+const form = $('#rsvp-form');
 let guests = 1;
 let sending = false;
 let editing = false;
@@ -1106,16 +1182,23 @@ function buildFunctionTicks() {
   const list = EVENTS.filter(e => e.side === 'all' || !side || side === 'both' || e.side === side);
   host.replaceChildren(...list.map(e => {
     const p = parseDate(e.date);
-    const when = p ? DAYS[p.dow].slice(0, 3) + ' ' + p.d + ' ' + MONTHS[p.m - 1].slice(0, 3) + (e.time ? ', ' + e.time : '') : 'Date soon';
+    const when = p ? shortDay(p) + (e.time ? ', ' + e.time : '') : el('span', { class: 'tba', text: 'Date soon' });
     const input = el('input', { type: 'checkbox', name: 'functions', value: e.id, checked: ticked.has(e.id) });
-    return el('label', { class: 'tick' }, input, el('span', {}, eventLabel(e), el('small', { text: when + (e.tentative ? ' · tentative' : '') })));
+    return el('label', { class: 'tick' }, input, el('span', {}, eventLabel(e),
+      el('small', {}, when, e.tentative ? ' · ' : null, e.tentative ? el('span', { class: 'tba', text: 'tentative' }) : null)));
   }));
+}
+/* Show the extra questions for yes and maybe, and pin Send once any reply is chosen. */
+function syncReply() {
+  const reply = form.elements.reply.value;
+  $('#more').hidden = !['yes', 'maybe'].includes(reply);
+  form.classList.toggle('answered', !!reply);
 }
 function setGuests(n) { guests = Math.max(1, Math.min(15, n)); $('#g-out').textContent = String(guests); }
 $('#g-minus').addEventListener('click', () => setGuests(guests - 1));
 $('#g-plus').addEventListener('click', () => setGuests(guests + 1));
 form.addEventListener('change', (ev) => {
-  if (ev.target.name === 'reply') $('#more').hidden = !['yes', 'maybe'].includes(form.elements.reply.value);
+  if (ev.target.name === 'reply') syncReply();
   if (ev.target.name === 'side') buildFunctionTicks();
 });
 form.addEventListener('input', (ev) => {
@@ -1219,7 +1302,7 @@ function fillForm(d) {
   f.note.value = d.note || '';
   $$('input[name="reply"]', form).forEach(r => r.checked = r.value === d.reply);
   $$('input[name="side"]', form).forEach(r => r.checked = r.value === d.side);
-  $('#more').hidden = !['yes', 'maybe'].includes(d.reply);
+  syncReply();
   setGuests(d.guests || 1);
   buildFunctionTicks();
   const want = new Set(d.functions || []);
@@ -1360,6 +1443,7 @@ function petals() {
 renderHomeStatic();
 tickCountdown(); setInterval(tickCountdown, 30000);
 renderHomeRsvp();
+renderWedLine();
 buildFunctionTicks();
 route();
 loadSchedule();

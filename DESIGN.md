@@ -32,16 +32,31 @@ typography:
     fontSize: "2.2rem"
     fontWeight: 400
     lineHeight: 1.1
-  title:
+  day:
+    fontFamily: "'Rozha One', 'Times New Roman', serif"
+    fontSize: "clamp(1.6rem, 7.4vw, 1.9rem)"
+    fontWeight: 400
+    lineHeight: 1.1
+  title-lead:
     fontFamily: "'Rozha One', 'Times New Roman', serif"
     fontSize: "1.5rem"
     fontWeight: 400
     lineHeight: 1.1
-  numeral:
+  section:
     fontFamily: "'Rozha One', 'Times New Roman', serif"
-    fontSize: "2.6rem"
+    fontSize: "1.45rem"
     fontWeight: 400
-    lineHeight: 1
+    lineHeight: 1.1
+  title:
+    fontFamily: "'Rozha One', 'Times New Roman', serif"
+    fontSize: "1.3rem"
+    fontWeight: 400
+    lineHeight: 1.1
+  lead:
+    fontFamily: "'Mukta', system-ui, -apple-system, 'Segoe UI', sans-serif"
+    fontSize: "1.3rem"
+    fontWeight: 500
+    lineHeight: 1.5
   body:
     fontFamily: "'Mukta', system-ui, -apple-system, 'Segoe UI', sans-serif"
     fontSize: "1rem"
@@ -67,6 +82,8 @@ spacing:
   gutter: "20px"
   field: "22px"
   section: "26px"
+  day: "34px"
+  break: "44px"
   bar: "64px"
   column: "560px"
 components:
@@ -84,7 +101,7 @@ components:
     backgroundColor: "color-mix(in srgb, #f4bb47 62%, #3a0911)"
   button-quiet:
     backgroundColor: "transparent"
-    textColor: "{colors.gold}"
+    textColor: "{colors.ivory}"
     typography: "{typography.action}"
     rounded: "{rounded.md}"
     padding: "12px 20px"
@@ -158,11 +175,11 @@ The palette is royal red and gold, dark throughout. It is not pastel, and it has
 A dark red field carrying three golds, with ivory text and a small set of flower colours that belong to the garland and the petals.
 
 ### Primary
-- **Bright Gold** (`gold`, #f4bb47): the reply colour. It fills the primary button, the chosen Yes/Maybe/No segment, a ticked box and the active tab's marker. As text it marks links, the active tab, date numerals, the dates line on Home and the monogram letters.
+- **Bright Gold** (`gold`, #f4bb47): the reply colour. It fills the primary button, the chosen Yes/Maybe/No segment, a ticked box and the active tab's marker. As text it marks text links and the active tab, and nothing else. Dates, headings, the countdown and the hashtag are ivory.
 - **Lacquer Red** (`lacquer`, #8e1422): the face of the doors. **Lacquer Deep** (`lacquer-deep`, #7a101c) is the hinge stile and the recessed panels on the same doors. Neither is used on the pages.
 
 ### Secondary
-- **Foil Brass** (`brass`, #e0b25c): the line colour. Arch moulding, door bands, pilasters, rosettes, monogram rings, the lotus, row labels, outlines of quiet buttons, steppers and checkboxes, and the fill of a selected filter chip.
+- **Foil Brass** (`brass`, #e0b25c): the line colour. Arch moulding, door bands, pilasters, rosettes, the monogram rings and letters, the lotus, row labels, outlines of quiet buttons, steppers and checkboxes, and the fill of a selected filter chip.
 - **Brass Dark** (`brass-dark`, #8a6222): the drawn line on top of a gold fill (edges of bands, studs, the medallion), and the scrollbar thumb.
 - **Brass Mid** (`brass-mid`, #b98a35): the flat second gold on the lower edge of each door band. A printed two-tone, not a shade.
 - **Brass Light** (`brass-light`, #f4d98a): studs, ring handles and the meeting edge of the doors.
@@ -185,9 +202,9 @@ A dark red field carrying three golds, with ivory text and a small set of flower
 ### Named Rules
 **The Brass, Never Grey Rule.** Every line, divider, outline and icon stroke is brass or the brass hairline. There is no grey anywhere in the system, and the scrollbar is brass too.
 
-**The Gold Is The Reply Rule.** A bright gold fill means an action to take or a choice already made: the primary button, the picked segment, the ticked box, the active tab marker. Filters use a brass fill instead, so gold fill stays tied to replying.
+**The Gold Is The Reply Rule.** A bright gold fill means an action to take or a choice already made: the primary button, the picked segment, the ticked box, the active tab marker. Filters use a brass fill instead, so gold fill stays tied to replying. Gold never colours information: a date, a heading, a number or the hashtag is ivory, so the RSVP button is the one gold thing in a view.
 
-**The Dashed Unknown Rule.** A fact that is not confirmed is shown in Ivory Dim with a 1px dashed brass underline ("Time to be announced"), and a preview-only notice sits in a 1px dashed brass box. Solid means known. Never show a guess in the solid style.
+**The Dashed Unknown Rule.** A fact that is not confirmed is shown in Ivory Dim with a 1px dashed brass underline ("Time to be announced", "Date soon", "tentative", "To come"), wherever it appears: a function row, the glance list, a day heading or the RSVP tick list. A preview-only notice sits in a 1px dashed brass box. Solid means known. Never show a guess in the solid style.
 
 ## Typography
 
@@ -199,9 +216,11 @@ A dark red field carrying three golds, with ivory text and a small set of flower
 ### Hierarchy
 - **Display** (400, clamp(3.1rem, 16.5vw, 5.4rem), 0.98): the couple's names on Home, one name per line with a half-size brass ampersand between. The intro uses a smaller one-line version (clamp(1.7rem, 8.4vw, 2.6rem), 1.1).
 - **Headline** (400, 2.2rem, 1.1): the page title on Functions and RSVP. The confirmation title runs at 2.6rem in gold.
-- **Title** (400, 1.5rem, 1.1): a function's name inside a card. Section headings on Home sit at 1.45rem to 1.6rem.
-- **Numeral** (400, 2.6rem, 1, lining figures): the day number on Functions in gold. The countdown figure is 3.2rem in ivory with tabular figures; the stepper readout is 1.7rem.
-- **Body** (400, 1rem / 17px, 1.5): everything else. Page ledes cap at 34ch. Medium (500) marks emphasis inside a sentence and the dates line (1.22rem, gold).
+- **Day** (400, clamp(1.6rem, 7.4vw, 1.9rem), 1.1, lining figures): the day heading on Functions, weekday first ("Tuesday 19 January"), in ivory on the ground above that day's cards.
+- **Section** (400, 1.45rem, 1.1): the one section-heading size on Home: the two family names and "Who to call", all ivory.
+- **Title** (400, 1.3rem, 1.1): a function's name inside a card. The wedding's own card uses 1.5rem. The stepper readout is 1.7rem.
+- **Lead** (Mukta 500, 1.3rem, ivory): the dates-and-city line on Home, the loudest thing after the names.
+- **Body** (400, 1rem / 17px, 1.5): everything else. Page ledes cap at 34ch. Medium (500) marks emphasis inside a sentence, a function's time and venue, and the figures in the countdown line. Bold (700) at 1.12rem sets the hashtag.
 - **Label** (500, 0.95rem, brass): "For everyone", row labels in the summary and contact cards. Hints and notes use the same size at 400 in Ivory Dim. Form labels are body size at 700.
 - **Action** (700, 1.12rem, 1.2): button and segment text.
 
@@ -216,9 +235,11 @@ One centred column, 560px at most, with a 20px gutter. The site is designed for 
 
 Every page opens with the toran strip, then the page, then a fixed bottom bar (64px plus the home-bar inset) holding three equal tabs. Page content is padded at the bottom to clear the bar. Safe-area insets are honoured top and bottom.
 
-Home is centre-aligned, like the face of an invitation: monogram, invitation line, names, dates, countdown, two stacked full-width buttons, then sections separated by the lotus divider. Functions and RSVP are left-aligned working pages. Cards inside Home (the contact card, the install tip) switch back to left alignment.
+Home is centre-aligned, like the face of an invitation, and ordered by what a guest needs: monogram, invitation line, names, the dates and city, one sentence saying when and where the wedding itself is, two stacked full-width buttons, then the countdown as one quiet line. Sections below are separated by the lotus divider: families, who to call, the install tip, the hashtag. On screens 700px tall or less the monogram and names shrink so the RSVP button stays above the bottom bar.
 
-Rhythm is a short set of steps: 8px between sibling controls, 12px between paired buttons, 20px inside cards, 22px between form fields, 26px between day groups and blocks, and 34px above a lotus divider. Tap targets are 44px at minimum (chips, text links, checkbox rows), 54px for fields and stepper buttons, 56px for buttons, 60px for the reply segments.
+Functions opens with the side filter, then a glance list of every function (one line each, tap to jump), then the day groups. Within a day, the wedding comes first, then functions for everyone, then side functions. The page ends with an RSVP button. RSVP opens with the answer (Yes, Maybe, No) directly under the title, then name and phone, then the questions that only apply to yes and maybe, then email and the note; once an answer is chosen the Send button stays pinned above the bottom bar. Functions and RSVP are left-aligned working pages. Cards inside Home (the contact card, the install tip) switch back to left alignment.
+
+Rhythm is a short set of steps: 8px between sibling controls, 12px between paired buttons, 20px inside cards, 22px between form fields, 26px between blocks, 34px between day groups and after the glance list, and 44px above a lotus divider. Gaps inside a group are tight and gaps between groups are generous, so groups read as groups. Tap targets are 44px at minimum (chips, text links, checkbox rows), 54px for fields and stepper buttons, 56px for buttons, 60px for the reply segments.
 
 The intro is its own layout: the gateway wall fills the upper part of the screen on Card Maroon with a 9px brass sill, the gate keeps a fixed 260:380 proportion and sits on that sill, and the names, dates and the one button sit below on the page ground within thumb reach.
 
@@ -265,7 +286,7 @@ Controls are large, plain and quiet; the drawing does the decorating so the cont
 - **Shape:** soft rectangle (10px), full width, at least 56px tall, 12px by 20px padding.
 - **Primary:** Bright Gold fill, Night Maroon text in the Action style, button-rest shadow. One per view: "Open the doors", "RSVP", "Send my RSVP".
 - **Hover / Focus / Press:** hover lightens the fill (gold mixed 86% with white) on hover-capable devices only; press drops 1px, scales to 0.99 and tightens the shadow over 150ms; focus shows the 3px gold ring. Disabled mixes the gold 62% toward maroon and shows a small maroon spinner while sending.
-- **Quiet:** transparent, gold text, 1.5px inset brass ring, no shadow; hover and press wash it with brass at 12%. Used for the second action ("See all the functions", "Update my reply").
+- **Quiet:** transparent, ivory text, 1.5px inset brass ring, no shadow; hover and press wash it with brass at 12%. Used for the second action ("See all the functions", "Update my reply").
 - **Text link:** gold, medium weight, 1px underline offset 3px, in a 44px-tall hit area ("Open in Maps", "Add to calendar"). A dimmer underlined variant in Ivory Dim is used for "See the doors again".
 
 ### Chips
@@ -277,7 +298,8 @@ Controls are large, plain and quiet; the drawing does the decorating so the cont
 - **Background:** Card Maroon on the Night Maroon ground.
 - **Shadow Strategy:** the Card shadow from Elevation & Depth.
 - **Border:** none outside; rows inside are split by 1px hairlines.
-- **Internal Padding:** 20px per row. A day's functions share one card, one row each: title, a brass "who it is for" line, a description in Ivory Dim, then icon-led facts (time, place, dress) and text links.
+- **Internal Padding:** 20px per row. A day's functions share one card, one row each: title, a brass "who it is for" line, a description in Ivory Dim, then icon-led facts (time, place, dress) in medium ivory and text links. "Add to calendar" appears only when a function has a date and a time.
+- **The wedding card:** the wedding sits in its own card at the top of its day, marked by a 1.5px inset brass ring (the quiet-button outline), a 1.5rem title, a 64px emblem and facts at 1.12rem.
 - **Outlined notices:** the install tip uses a 1px hairline box with no fill; the preview notice uses a 1px dashed brass box; the form-level error uses a 1.5px Blush Alert box.
 
 ### Inputs / Fields
@@ -303,16 +325,22 @@ A 46 by 28px five-petal lotus in 1.3px brass outline, centred between two hairli
 Three strings of marigold heads on a thin brass line hang either side of the monogram on Home, longest at the page edge, each ending in a small brass bell. They sit behind the toran strip, scale with the screen (17vw, 66px at most) and stop above the names. Flat fills only, coloured by the tokens.
 
 ### Function emblems
-Each function row carries a 64px medallion at its top right: a Maroon Deep disc with a brass ring and a dashed bead ring, holding one small drawing in 1.5 brass line with a few flat fills (rings, a henna hand, a haldi bowl, the chura bangles, a kalash, a varmala, the sacred fire). The drawing is picked from the function's id and name; anything unmatched gets the lotus. Emblems are decoration and are hidden from screen readers.
+Each function row carries a 52px medallion at its top right (64px on the wedding card): a Maroon Deep disc with a brass ring and a dashed bead ring, holding one small drawing in 1.5 brass line with a few flat fills (rings, a henna hand, a haldi bowl, the chura bangles, a kalash, a varmala, the sacred fire). The drawing is picked from the function's id and name; anything unmatched gets the lotus. Emblems are decoration and are hidden from screen readers.
 
 ### Diya row
 Five small diyas (brass bowl, marigold flame with a gold core) close the Home page above "See the doors again".
 
 ### Monogram
-A 92px roundel: a brass outer ring, a dashed brass bead ring, a Card Maroon disc split by a faint centre line, with "S" and "P" in Rozha One, Bright Gold, either side of it. The same medallion is split across the two door leaves so it parts when they open.
+A 92px roundel: a brass outer ring, a dashed brass bead ring, a Card Maroon disc split by a faint centre line, with "S" and "P" in Rozha One, Foil Brass, either side of it. It shrinks to 60px on short screens. The same medallion is split across the two door leaves so it parts when they open.
 
 ### Day header
-A gold Rozha One day number (2.6rem) on the baseline with the month and weekday in medium Ivory Dim beside it, above that day's card.
+One ivory Rozha One line above that day's cards, weekday first: "Tuesday 19 January". Functions with no date sit under "Date soon" in the dashed unknown style.
+
+### Glance list
+At the top of Functions, under the side filter: one 44px row per function between brass hairlines, on the ground with no card. Three columns: short date in Ivory Dim (shown once per day), name in medium ivory, start time in Ivory Dim at the right. The wedding's row is bold with ivory date and time. Unknown times read "To come" in the dashed style. Tapping a row scrolls to that function.
+
+### Send dock
+On RSVP, once Yes, Maybe or No is chosen, the Send button sits in a Night Maroon strip with a hairline top edge, pinned just above the bottom bar. It returns to normal flow on screens 520px tall or less, where the keyboard is up.
 
 ### The doors
 Two lacquer leaves inside a cusped brass arch with pilasters and corner rosettes, on a Card Maroon wall with a 9px brass sill. Each leaf has a fan-carved arch head, four studded bands, six recessed panels, a kick plate, a ring handle and half the medallion. It appears only in the intro.
